@@ -398,7 +398,7 @@ details.cheat{border:1px dashed var(--line);border-radius:12px;padding:8px 12px}
 
 /* ===== Lebensakte-Design ===== */
 body{font-size:15.5px;letter-spacing:.005em}
-.app{grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:8px}
+.app{grid-template-rows:auto auto minmax(0,1fr) auto auto auto;gap:8px}
 .id{position:relative;border-radius:12px;border:1px solid var(--line);background:var(--surface);box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(0,0,0,.35)}
 .id::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:1;
  background:repeating-radial-gradient(circle at 112% -30%,transparent 0 9px,var(--guil1) 9px 10px),repeating-radial-gradient(circle at -15% 140%,transparent 0 11px,var(--guil2) 11px 12px)}
@@ -456,7 +456,7 @@ body{font-size:15.5px;letter-spacing:.005em}
 .go span{font-family:var(--f-display);font-size:16px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .go b{flex:none;font-family:var(--f-display);font-size:16px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
 .go:active{transform:translateY(1px)}
-.nav{grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;padding:0 0 calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.nav{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;padding:0 0 calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .tab{border-radius:6px;font-family:var(--f-display);font-size:13px;font-weight:600;letter-spacing:.01em;padding:7px 0 5px}
 .tab svg{stroke-width:1.7}
 .tab[aria-expanded="true"]{box-shadow:inset 0 2px 0 var(--accent);border-radius:0 0 6px 6px}
@@ -538,8 +538,8 @@ button,.tab,.go,.chips button,.subnav button{-webkit-user-select:none;user-selec
 @media (min-width:430px) and (min-height:900px){.figs .age{font-size:44px}.who h1{font-size:25px}#stats .stat b{font-size:27px}.yr-l p{font-size:16px}}
 /* Querformat auf dem iPhone: zwei Spalten */
 @media (orientation:landscape) and (max-height:520px){
- .app{max-width:none;grid-template-columns:minmax(360px,46%) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"id log" "stats log" "go log" "nav log";column-gap:14px;padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
- .id{grid-area:id}.log{grid-area:log}#stats{grid-area:stats}.go{grid-area:go;min-height:46px;padding:8px 14px}.nav{grid-area:nav;align-self:end;padding-bottom:0}
+ .app{max-width:none;grid-template-columns:minmax(360px,46%) minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr);grid-template-areas:"id log" "lage log" "stats log" "go log" "nav log";column-gap:14px;padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
+ .id{grid-area:id}.lage{grid-area:lage}.log{grid-area:log}#stats{grid-area:stats}.go{grid-area:go;min-height:46px;padding:8px 14px}.nav{grid-area:nav;align-self:end;padding-bottom:0}
  .id-band{padding:4px 12px}.id-top{padding:6px 12px}.tab{font-size:12px}.ava{width:48px;height:60px}.figs .age{font-size:32px}.who h1{font-size:19px}.prog{padding-bottom:6px}.mrz{display:none}
  #stats .stat{padding:5px 8px 6px}#stats .stat b{font-size:19px}.boxes{display:none}
  .sh-panel{max-height:94%;width:min(720px,100%)}.sh-panel:has(.subnav){height:94%}
@@ -682,9 +682,8 @@ details.opening[open]>:not(summary){animation:rise .3s cubic-bezier(.2,.8,.2,1) 
 @media (prefers-reduced-motion:reduce){.ag-o,.lbl-d,.sd,.ava-old{display:none}.lbl-t{opacity:1!important}}
 /* Firma 2.0: eigener Reiter, Organigramm, Leitungen */
 .tab[hidden]{display:none!important}
-.nav.n7{grid-template-columns:repeat(7,minmax(0,1fr))}
-.nav.n7 .tab{font-size:clamp(9.5px,2.75vw,12px);letter-spacing:-.01em}
-.nav.n7 .tab svg{width:20px;height:20px}
+.nav.n7{grid-template-columns:repeat(6,minmax(0,1fr))}
+.nav.n7 .tab{font-size:clamp(10px,2.75vw,12.5px);letter-spacing:-.01em}
 .org{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
 .org-me{padding:10px 12px;background:var(--surface-2);display:grid;gap:3px}
 .org-me b,.org-r b{font-family:var(--f-display);font-size:15px}
@@ -721,6 +720,30 @@ details.opening[open]>:not(summary){animation:rise .3s cubic-bezier(.2,.8,.2,1) 
 .top100 .gap span{color:var(--muted)}
 .chips.dage{align-items:center}.chips.dage span{font-weight:600;padding:0 6px 0 2px;font-size:14px}
 .chips.dage button{min-width:40px;justify-content:center}
+/* Übersicht 2.0: Register, Unterregister, Lagebericht */
+.subnav2{display:grid;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px;margin:2px 0 12px}
+.subnav2 button{border:0;background:none;border-radius:7px;padding:7px 4px;min-height:38px;font-family:var(--f-display);font-weight:700;font-size:13.5px;letter-spacing:.02em;color:var(--muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subnav2 button.on{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.subnav2+h3{margin-top:4px}
+.subnav button{flex:1 0 auto;padding:7px 7px 8px;font-size:13.5px;letter-spacing:.02em}.subnav{-webkit-mask-image:none;mask-image:none}.subnav.ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.lage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.95fr) auto;align-items:stretch;padding:0;margin:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);font:inherit;min-height:44px}
+.lage[hidden]{display:none}
+.lage .lg-c{padding:6px 8px 7px 10px;border-left:1px solid var(--line);min-width:0}.lage .lg-c:first-child{border-left:0}
+.lage .lg-c span{display:block;font-family:var(--f-display);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lage .lg-c b{display:block;font-family:var(--f-display);font-weight:800;font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.lage b.minus,.lage .lg-n.bad b{color:var(--bad)}.lage b.plus,.lage .lg-n.ok b{color:var(--good)}.lage .lg-n.warn b{color:#C98A12}
+.lage .lg-go{display:grid;place-items:center;padding:0 12px;font-style:normal;font-size:22px;line-height:1;color:var(--muted);border-left:1px solid var(--line)}
+.lage:active{background:var(--surface-2)}
+.lg-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 14px}
+.lg-t{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:9px 12px 10px;cursor:pointer;color:var(--ink);font:inherit;min-width:0;min-height:64px}
+.lg-t span{font-family:var(--f-display);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.lg-t b{font-family:var(--f-display);font-weight:800;font-size:17px;line-height:1.2;max-width:100%;overflow-wrap:anywhere}
+.lg-t small{font-size:12.5px;line-height:1.3;color:var(--muted);max-width:100%}
+.lg-t.neg b{color:var(--bad)}.lg-t.pos b{color:var(--good)}.lg-g .lg-t:last-child:nth-child(odd){grid-column:1/-1}
+.lg-h{display:flex;width:100%;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-left:4px solid var(--muted);background:var(--surface);border-radius:10px;padding:9px 10px 9px 12px;margin:0 0 8px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;line-height:1.38}
+.lg-h.bad{border-left-color:var(--bad)}.lg-h.warn{border-left-color:#C98A12}.lg-h span{flex:1;min-width:0}.lg-h i{font-style:normal;font-size:20px;color:var(--muted)}
+.vmb{margin-bottom:10px}
+@media (orientation:landscape) and (max-height:520px){.nav.n7 .tab{font-size:11px;letter-spacing:-.01em}}
 </style>
 
 </head>
@@ -737,6 +760,8 @@ details.opening[open]>:not(summary){animation:rise .3s cubic-bezier(.2,.8,.2,1) 
     <div class="mrz"><code id="mrz" aria-hidden="true"></code><span class="mrz-b"><button class="reset" id="helpB" type="button" aria-label="Hilfe: So funktioniert das Spiel">Hilfe</button><button class="reset" id="saveM" type="button">Spielstand</button><button class="reset" id="reset" type="button">Neues Leben</button></span></div>
   </header>
 
+  <button class="lage" id="lage" type="button" aria-label="Lagebericht öffnen"></button>
+
   <main class="log" id="log" aria-label="Lebenslauf"></main>
   <div id="sr" class="sr-only" aria-live="polite"></div>
 
@@ -744,12 +769,11 @@ details.opening[open]>:not(summary){animation:rise .3s cubic-bezier(.2,.8,.2,1) 
 
   <button class="go" id="go" type="button" aria-label="Ein Jahr älter werden"><span>Jahr abschließen</span><b>→</b></button>
   <nav class="nav">
-    <button class="tab" data-tab="work" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><span id="workL">Schule</span></button>
-    <button class="tab" data-tab="people" type="button"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.6.2 4.4 2 5 5.4"/></svg><span>Soziales</span></button>
-    <button class="tab" data-tab="act" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l2.3 5.4 5.7.5-4.3 3.8 1.3 5.6L12 15.4 7 18.3l1.3-5.6L4 8.9l5.7-.5z"/></svg><span>Freizeit</span></button>
-    <button class="tab" data-tab="shop" type="button"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Läden</span></button>
+    <button class="tab" data-tab="work" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><span id="workL">Karriere</span></button>
+    <button class="tab" data-tab="people" type="button"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.6.2 4.4 2 5 5.4"/></svg><span>Menschen</span></button>
+    <button class="tab" data-tab="act" type="button"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M5.5 12.5h3l1.5-2.5 2 4 1.5-2h5"/></svg><span>Leben</span></button>
     <button class="tab" data-tab="own" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Besitz</span></button>
-    <button class="tab" data-tab="fin" type="button"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-6"/></svg><span>Finanzen</span></button>
+    <button class="tab" data-tab="fin" type="button"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-6"/></svg><span>Geld</span></button>
     <button class="tab" data-tab="biz" type="button" hidden><svg viewBox="0 0 24 24"><path d="M4 21V8l6-4v17"/><path d="M10 21V10h10v11"/><path d="M2.5 21h19"/><path d="M13.5 13.5h3M13.5 17h3M6.8 10.5v.01M6.8 14v.01"/></svg><span>Firma</span></button>
   </nav>
 </div>
@@ -1677,7 +1701,7 @@ function finance(){
  if(S.wr){S.wr=Math.round(S.wr*(1+wg*.9));const np=partner();if(np&&np.role==='ehe'){S.money+=S.wr*2;log(`Mit der neuen Ehe endet meine ${gx(S,'Witwerrente','Witwenrente')}. Als Abfindung bekomme ich ${eur(S.wr*2)}, zwei Jahresbeträge.`,'note');S.wr=0}else if(S.wrUntil&&S.age>=S.wrUntil){S.wr=0;log(`Die kleine ${gx(S,'Witwerrente','Witwenrente')} läuft nach zwei Jahren aus.`,'note')}}
  if(a>=18)log(`Inflation ${(infl*100).toFixed(1).replace('.',',')} %, Löhne ${(wg*100).toFixed(1).replace('.',',')} %.`,'note');
  if(a>=67&&!S.retired){S.retired=true;S.pension=calcPension();log(`Ich bin jetzt in Rente: ${eur(S.pension/12)} brutto im Monat aus ${(S.rpts||0).toFixed(1).replace('.',',')} Rentenpunkten.`,S.pension>15000*wix()?'note':'bad')}
- if(a===18&&!S.home&&housing()==='eltern')log('Ich wohne noch bei meinen Eltern. Ausziehen kann ich unter Besitz.','note');
+ if(a===18&&!S.home&&housing()==='eltern')log('Ich wohne noch bei meinen Eltern. Ausziehen kann ich unter Besitz → Wohnen.','note');
  immoYear();marketYear();lotYear();carYear();boatYear();hupgYear();
  const b=budget();
  if(b.exp.some(x=>x[0].startsWith('Krankenversicherung (freiwillig'))){if(!S.flags.noBG){S.flags.noBG=1;log(`Kein Anspruch auf Bürgergeld: Mein Vermögen liegt über dem Freibetrag von ${eur(px(15000))}. Ich lebe vom Ersparten und zahle die Krankenversicherung selbst.`,'note')}}else S.flags.noBG=0;
@@ -1705,7 +1729,7 @@ function forceSell(a,f){const v=Math.round(a.val*f-debtOf(a));for(const k in S.w
 function debtYear(){
  if(S.age<18||S.jail)return;
  if(S.insolv&&S.age<S.insolv.until&&S.money>=S.insolv.debt*1.1){const d=S.insolv.debt;S.life=S.insolv.life||{};S.insolv=null;ledg('Gläubiger vollständig ausgezahlt',-d,'Schulden');S.flags.schufa=Math.min(S.flags.schufa||0,S.age+3);st('happy',6);log(`Ich kann meine Gläubiger vollständig auszahlen (${eur(d)}). Das Insolvenzverfahren endet vorzeitig.`,'good')}
- if(S.insolv&&S.age>=S.insolv.until){S.life=S.insolv.life||{};S.insolv=null;st('happy',12);log('Restschuldbefreiung: Nach drei Jahren Wohlverhaltensphase bin ich meine alten Schulden los. Meinen Lebensstil bestimme ich wieder selbst (Finanzen → Ausgaben). Der Schufa-Eintrag bleibt noch eine Weile.','good')}
+ if(S.insolv&&S.age>=S.insolv.until){S.life=S.insolv.life||{};S.insolv=null;st('happy',12);log('Restschuldbefreiung: Nach drei Jahren Wohlverhaltensphase bin ich meine alten Schulden los. Meinen Lebensstil bestimme ich wieder selbst (Geld → Budget → Ausgaben). Der Schufa-Eintrag bleibt noch eine Weile.','good')}
  const studying=S.track&&!S.track.side&&['uni','master','dr'].includes(S.track.type);
  if(studying&&S.money<0&&!schufa()&&!S.insolv){const v=Math.min(Math.round(-S.money),Math.round(7800*cpi()));S.stud=(S.stud||0)+v;ledg('Studienkredit (KfW) gleicht das Konto aus',v,'Schulden');
   if(!S.flags.studNote){S.flags.studNote=1;log(`Das Geld reicht im Studium nicht. Ich nehme einen Studienkredit auf (bis ${eur(px(650))} im Monat). Zurückzahlen muss ich nach dem Abschluss.`,'note')}}
@@ -1715,7 +1739,7 @@ function debtYear(){
  const lim=dispoLimit();
  bzRescue();vvRescue();
  if(S.money>=-lim){if(S.money<-lim*.6&&!S.insolv)log(`Mein Konto ist tief im Minus (${eur(S.money)}). Das Dispo-Limit liegt bei ${eur(lim)}. Darüber hinaus kündigt die Bank.`,'bad');return}
- if(S.insolv){const over=-lim-S.money;ledg('Neue Schulden gehen ins Insolvenzverfahren',over,'Schulden');st('happy',-6);log('Mahnungen und Inkasso-Briefe: Ich komme trotz Insolvenz nicht mit meinem Geld aus. Ich muss meine Ausgaben senken (Finanzen → Ausgaben).','bad');return}
+ if(S.insolv){const over=-lim-S.money;ledg('Neue Schulden gehen ins Insolvenzverfahren',over,'Schulden');st('happy',-6);log('Mahnungen und Inkasso-Briefe: Ich komme trotz Insolvenz nicht mit meinem Geld aus. Ich muss meine Ausgaben senken (Geld → Budget → Ausgaben).','bad');return}
  const sold=[];
  if(S.depot>0){const g=S.depot-(S.depotIn||0),tax=Math.max(0,g-1000)*.26375,v=Math.round(S.depot-tax);S.depot=0;S.depotIn=0;ledg('Depot aufgelöst (Kontoausgleich)',v,'Schulden');sold.push('ETF-Depot')}
  if(S.money<0&&S.port&&portVal()>0){tx('Aktien & Krypto verkauft (Kontoausgleich)',()=>{for(const sym in S.port)if(S.port[sym].n>0)bSell(sym,1)},'Schulden');sold.push('Aktien und Krypto')}
@@ -1862,7 +1886,7 @@ const EV={
  hund:{age:[4,90],auto:()=>{st('health',-3);return['Ein Hund hat mich in die Wade gebissen.','bad']}},
  tombola:{age:[10,90],auto:()=>{st('happy',2);return['Ich habe bei einer Tombola einen Präsentkorb gewonnen.','good']}},
  grippe:{age:[18,99],auto:()=>{st('health',-4);return['Eine fiese Grippe hat mich zwei Wochen flachgelegt.','bad']}},
- blutdruck:{age:[50,95],auto:()=>{const d=illOf('bluthoch')||addIll('bluthoch');d.det=true;st('health',-2);return['Meine Hausärztin stellt erhöhten Blutdruck fest. Ich sollte das behandeln lassen (Freizeit → Gesundheit).','bad']}},
+ blutdruck:{age:[50,95],auto:()=>{const d=illOf('bluthoch')||addIll('bluthoch');d.det=true;st('health',-2);return['Meine Hausärztin stellt erhöhten Blutdruck fest. Ich sollte das behandeln lassen (Leben → Gesundheit).','bad']}},
  tante:{age:[25,70],once:1,auto:()=>{const b=px(R(2,9)*1000);S.money+=b;return[`Eine Großtante, die ich kaum kannte, hat mir ${eur(b)} vermacht.`,'good']}}
 };
 function pet(sp,p){if(chance(p)){const a=person({first:pick(PETN),gender:chance(.5)?'m':'w',role:'haustier',species:sp,age:0,rel:R(80,100)});st('happy',10);return[`Ja! Mein${sp==='Katze'?'e':''} ${sp} heißt ${a.first}.`,'good']}st('happy',-4);return['Meine Eltern sagen Nein.','bad']}
@@ -1881,13 +1905,13 @@ function jobsFor(key){return JOBS.filter(j=>!j.part&&(j.edu?(j.edu===key||(j.edu
 EV.fertig={title:(s,c)=>c.type==='dr'?'Doktortitel!':c.type==='abi'?'Abitur geschafft!':'Abschluss geschafft!',
  text:(s,c)=>{const n=jobsFor(c.key).length;return`${c.msg} ${n?`Damit stehen mir ${n===1?'ein neuer Beruf':n+' neue Berufe'} offen. `:''}Wie geht es jetzt weiter?`},
  choices:(s,c)=>{const ch=[],f=c.field;
-  jobsFor(c.key).forEach(j=>{const r=reqTxt(j);ch.push({t:`${S.job?'Wechseln zu':'Bewerben als'} ${jt(j)} · ${j.var?'schwankt':eur(jobSal(j))}${r?' · '+r:''}`,ok:()=>!r,f:()=>{S.used['apply'+j.id]=1;const x=ACT.apply(j.id);if(x[1]==='bad')x[0]+=' Weitere Stellen findest du unter Beruf.';return x}})});
+  jobsFor(c.key).forEach(j=>{const r=reqTxt(j);ch.push({t:`${S.job?'Wechseln zu':'Bewerben als'} ${jt(j)} · ${j.var?'schwankt':eur(jobSal(j))}${r?' · '+r:''}`,ok:()=>!r,f:()=>{S.used['apply'+j.id]=1;const x=ACT.apply(j.id);if(x[1]==='bad')x[0]+=' Weitere Stellen findest du unter Karriere → Stellen.';return x}})});
   if(c.type==='uni'&&!S.edu.includes('master:'+f))ch.push({t:`Master in ${f} anhängen · 2 J.`,f:()=>ACT.edu('master|'+f)});
   if(c.type==='master'&&!S.edu.includes('dr:'+f))ch.push({t:`Promovieren in ${f} · 3 J.`,f:()=>ACT.edu('dr|'+f)});
   if(c.type==='aus'&&!S.edu.includes('meister:'+f))ch.push({t:`Meisterschule ${f} · 2 J. · ${eur(px(8000))}`,ok:()=>S.money>=px(8000),f:()=>ACT.edu('meister|'+f)});
   if(c.type==='abi'){ch.push({t:'Studieren',f:()=>{S.queue.push({id:'studium',ctx:{}});return null}});ch.push({t:'Eine Ausbildung machen',f:()=>{S.queue.push({id:'ausbildung',ctx:{}});return null}})}
   if(c.type==='uni'||c.type==='aus')ch.push({t:c.type==='uni'?'Noch etwas anderes studieren':'Noch eine Ausbildung machen',f:()=>{S.queue.push({id:c.type==='uni'?'studium':'ausbildung',ctx:{}});return null}});
-  ch.push({t:'Später entscheiden',f:()=>'Ich lasse mir Zeit. Alle Möglichkeiten finde ich unter Beruf.'});
+  ch.push({t:'Später entscheiden',f:()=>'Ich lasse mir Zeit. Alle Möglichkeiten finde ich unter Karriere.'});
   return ch}};
 /* ---------- Weitere Ereignisse: Alltag, Arbeit, Wohnen, Geld, Alter ---------- */
 const hmAsset=()=>S.assets.find(a=>a.home&&a.immo);
@@ -2215,7 +2239,7 @@ function immoShop(){
   return['Exposé',h];}
  const all=cityMarket(mkC,mkR,mkCity);
  const sel=(a,opts,v,lab)=>`<label class="mk-l">${lab}<select data-a="${a}">${opts.map(o=>`<option value="${o[0]}" ${o[0]===v?'selected':''}>${o[1]}</option>`).join('')}</select></label>`;
- let h=`<button class="back" type="button" data-a="shop" data-x="">← Alle Läden</button>`+locSel();
+ let h=`<button class="back" type="button" data-a="shop" data-x="">← Einkaufen</button>`+locSel();
  h+=`<p class="empty">Ø ${eur(pm2Of(mkC,mkCity))} pro m² Wohnfläche in ${mkCity}. Jedes Jahr kommen neue Angebote. Kaufen kannst du ab 18.</p>`;
  const counts={};all.forEach(x=>counts[x.cat]=(counts[x.cat]||0)+1);
  h+=`<div class="chips"><button type="button" data-a="mcat" data-x="alle" class="${mkCat==='alle'?'on':''}">Alle <i>${all.length}</i></button>${ICAT.filter(([k])=>counts[k]).map(([k,l])=>`<button type="button" data-a="mcat" data-x="${k}" class="${mkCat===k?'on':''}">${l} <i>${counts[k]}</i></button>`).join('')}</div>`;
@@ -2306,15 +2330,17 @@ function rentMarket(c,region,city){
 function findRental(id){for(const k in S.rmkts||{}){const x=S.rmkts[k].list.find(l=>l.id===+id);if(x)return x}return null}
 const rentName=x=>`${x.t}, ${x.m2} m², ${x.city}`;
 function rentCheck(x){
- const warm=(x.kalt+x.nk)*12,inc=netIncomeY()+(S.track&&!S.track.side?(S.track.type==='aus'?payslip(AUSB_SAL*wix(),'aus').net:10200*cpi()):0);
- const p=partner();const share=p&&(p.role==='ehe'||S.flags.together)?.5:1;
- const jobless=!S.job&&!S.retired&&!(S.track&&!S.track.side);
+ const warm=(x.kalt+x.nk)*12,inc=netIncomeY()+(S.alg&&!S.job?S.alg.amt:0)+(S.track&&!S.track.side?(S.track.type==='aus'?payslip(AUSB_SAL*wix(),'aus').net:10200*cpi()):0);
+ const p=partner();const share=p&&(p.role==='ehe'||S.flags.together)?.5:1,need=warm*share,firms=bzAll().length>0,vm=liquid()+(S.vv?S.vv.val:0)+(S.hold?S.hold.cash:0)+(firms?bizWorth()*.5:0),oldJ=!S.job&&!S.retired&&!(S.track&&!S.track.side);
+ // Jobcenter-Grenze nur für Bürgergeld-Fälle: kein Job, keine Rente, keine eigene Firma mit Einkommen, kein ALG I, kaum Vermögen
+ const jobless=!S.job&&!S.retired&&!(S.track&&!S.track.side)&&!bzAll().some(f=>f.full)&&!(bizNetY()>0)&&!S.alg&&liquid()<=15000*cpi();
  if(S.age<18)return'Mietverträge gibt es erst ab 18 Jahren.';
  if(S.rental&&S.rental.id===x.id)return'Hier wohnst du bereits.';
  if(S.money<x.kalt*3)return`Für die Kaution (${eur(x.kalt*3)}) fehlt dir Geld.`;
  if(schufa())return'Der Vermieter lehnt ab: negativer Schufa-Eintrag.';
- if(jobless&&warm*share>9600*cpi())return`Das Jobcenter übernimmt nur angemessene Mieten bis etwa ${eur(px(800))} warm im Monat.`;
- if(!jobless&&warm*share>inc*.45)return`Der Vermieter lehnt ab: Die Warmmiete wäre mehr als 45 % deines Nettoeinkommens (${eur(inc/12)} im Monat).`;
+ if(jobless&&need>9600*cpi())return`Das Jobcenter übernimmt nur angemessene Mieten bis etwa ${eur(px(800))} warm im Monat.`;
+ if(oldJ&&need<=9600*cpi())return'';
+ if(need>inc*.45&&vm<need*5)return`Der Vermieter lehnt ab: Die Warmmiete wäre mehr als 45 % deines Nettoeinkommens (${eur(inc/12)} im Monat).${firms?` Als Selbstständige${me('r','')} zählt, was du dir privat auszahlst: Gewinn, Geschäftsführergehalt oder Ausschüttung.`:''} Ein Vermögensnachweis über ${eur(need*5)} würde auch reichen${firms?' (Firmenanteile zählen zur Hälfte)':''}.`;
  return'';
 }
 function locSel(){
@@ -2331,10 +2357,10 @@ function rentShop(){
   ${row('Kaltmiete',eur(x.kalt)+' / Monat')}${row('Nebenkosten',eur(x.nk)+' / Monat')}${row('Kaltmiete pro m²',(x.kalt/x.m2).toFixed(2).replace('.',',')+' €')}<div class="tot"><span>Warmmiete</span><b>${eur(x.kalt+x.nk)} / Monat</b></div></div>
   ${x.feats.length?`<ul class="tags">${x.feats.map(f=>`<li>${f}</li>`).join('')}</ul>`:''}
   <h3>Mieten</h3>${btn('rentin','Mietvertrag unterschreiben',why||`Kaution ${eur(x.kalt*3)} · ${eur((x.kalt+x.nk)*12)} im Jahr`,String(x.id),!!why)}
-  <p class="empty">Die Kaution beträgt drei Kaltmieten und kommt beim Auszug zurück. Vermieter achten darauf, dass die Warmmiete höchstens 45 % des Nettoeinkommens beträgt.${S.rental?` Deine jetzige Wohnung (${S.rental.l}) wird dann gekündigt.`:''}</p>`;
+  <p class="empty">Die Kaution beträgt drei Kaltmieten und kommt beim Auszug zurück. Vermieter achten darauf, dass die Warmmiete höchstens 45 % des Nettoeinkommens beträgt. Selbstständige weisen ihr Einkommen mit dem Steuerbescheid nach. Ohne passendes Einkommen reicht auch ein Vermögensnachweis über fünf Jahresmieten.${S.rental?` Deine jetzige Wohnung (${S.rental.l}) wird dann gekündigt.`:''}</p>`;
   return['Mietangebot',h];}
  const all=rentMarket(mkC,mkR,mkCity);
- let h=`<button class="back" type="button" data-a="shop" data-x="">← Alle Läden</button>`+locSel();
+ let h=`<button class="back" type="button" data-a="shop" data-x="">← Einkaufen</button>`+locSel();
  h+=`<p class="empty">${all.length} Mietangebote in ${mkCity}. Wenn du hier mietest, ziehst du in diesen Ort.</p>`;
  const counts={};all.forEach(x=>counts[x.cat]=(counts[x.cat]||0)+1);
  h+=`<div class="chips"><button type="button" data-a="mcat" data-x="alle" class="${mkCat==='alle'?'on':''}">Alle <i>${all.length}</i></button>${ICAT.filter(([k])=>counts[k]).map(([k,l])=>`<button type="button" data-a="mcat" data-x="${k}" class="${mkCat===k?'on':''}">${l} <i>${counts[k]}</i></button>`).join('')}</div>`;
@@ -2532,7 +2558,7 @@ function lotDrawHtml(t,c){const d=lastDraw;if(!d)return`<p class="${c}">${t}</p>
  return`<div class="draw"><div class="balls">${d.main.map((n,i)=>ball(n,i)).join('')}<span class="plus-s">${d.k==='l649'?'SZ':'+'}</span>${d.extra.map((n,i)=>ball(n,d.main.length+i,1)).join('')}</div>
  <div class="fadein" style="animation-delay:${end.toFixed(2)}s"><div class="seg-l">${d.best?'Dein bester Tipp':'Einer deiner Tipps'}</div><div class="balls tip">${tip.main.map(n=>tb(n,d.main.includes(n))).join('')}<span class="plus-s">${d.k==='l649'?'SZ':'+'}</span>${tip.extra.map(n=>tb(n,d.extra.includes(n),1)).join('')}</div>
  <p class="${c}">${t}</p></div></div>`}
-function lotPanel(){const st=lotState();let h=`<button class="back" type="button" data-a="lsub" data-x="">← Freizeit</button>`;
+function lotPanel(){const st=lotState();let h=`<button class="back" type="button" data-a="lsub" data-x="">← Leben</button>`;
  if(S.age<18)return['Lotto',h+'<p class="empty">Lotto spielen darfst du erst ab 18 Jahren.</p>'];
  h+=`<div class="seg">${Object.entries(LOTS).map(([k,L])=>`<button type="button" data-a="lsel" data-x="${k}" class="${lotSel===k?'on':''}">${L.n}</button>`).join('')}</div>`;
  const up=lotUp();
@@ -2631,13 +2657,13 @@ function carDetail(o){const back=o.used?'Gebrauchtwagen':o.brand;const costs=car
  h+=ob(`${o.key}|${carEk}|${carN}`,`Finanzieren: ${Math.round(carEk*100)} % Anzahlung, ${carN} Jahre`,fi.why||`${eur(fi.cash)} jetzt, dann ${carN*12} Raten à ${eur(fi.rate/12)}`,!!fi.why);
  h+=`<p class="empty">Weniger Anzahlung und längere Laufzeit senken die Rate, kosten aber mehr Zinsen.${o.used?' Gebrauchtwagen werden etwas teurer finanziert.':''} Die Bank prüft, ob alle Raten zusammen höchstens 40 % deines Nettoeinkommens ausmachen.</p>`;
  return h}
-function carNewPanel(){let h=`<button class="back" type="button" data-a="shop" data-x="">← Alle Läden</button>`;
+function carNewPanel(){let h=`<button class="back" type="button" data-a="shop" data-x="">← Einkaufen</button>`;
  if(carSel){const o=findCar(carSel);if(o)return['Autohaus '+o.brand,carDetail(o)];carSel=null}
  if(carBrand){const offs=carOffers(carBrand);h=`<button class="back" type="button" data-a="cbrand" data-x="">← Alle Marken</button><p class="empty">Autohaus ${carBrand}: ${offs.length} von ${CARS[carBrand].m.length} Modellen sind dieses Jahr vorrätig. Nächstes Jahr wechselt das Angebot.</p>`+offs.map(carRow).join('');return['Autohaus '+carBrand,h]}
  h+=`<p class="empty">${Object.keys(CARS).length} Marken mit eigenem Autohaus. Jedes Jahr gibt es andere Modelle, Ausstattungen und Aktionen.</p>`;
  h+=CGRP.map(([g,l])=>`<h3>${l}</h3><div class="shops">`+Object.entries(CARS).filter(([b,c])=>c.g===g).map(([b,c])=>`<button class="shop${g==='luxus'?' lux':''}" type="button" data-a="cbrand" data-x="${b}"><b>${b}</b><span>ab ${eur(Math.min(...c.m.map(m=>m[1]))*cpi())}</span></button>`).join('')+'</div>').join('');
  return['Autohäuser',h]}
-function carUsedPanel(){let h=`<button class="back" type="button" data-a="shop" data-x="">← Alle Läden</button>`;
+function carUsedPanel(){let h=`<button class="back" type="button" data-a="shop" data-x="">← Einkaufen</button>`;
  if(carSel){const o=findCar(carSel);if(o)return['Gebrauchtwagen',carDetail(o)];carSel=null}
  const all=usedOffers(),brands=[...new Set(all.map(o=>o.brand))].sort();const list=all.filter(o=>carUsedF==='alle'||o.brand===carUsedF||(carUsedF==='Oldtimer'&&o.classic)).sort((a,b)=>a.price-b.price);
  h+=`<p class="empty">${all.length} Gebrauchte aller Marken, jedes Jahr neue Fahrzeuge.</p><div class="chips"><button type="button" data-a="cuf" data-x="alle" class="${carUsedF==='alle'?'on':''}">Alle <i>${all.length}</i></button>${all.some(o=>o.classic)?`<button type="button" data-a="cuf" data-x="Oldtimer" class="${carUsedF==='Oldtimer'?'on':''}">Oldtimer</button>`:''}${brands.map(b=>`<button type="button" data-a="cuf" data-x="${b}" class="${carUsedF===b?'on':''}">${b}</button>`).join('')}</div>`;
@@ -2684,8 +2710,8 @@ const findBoat=k=>(k.startsWith('bn|')?boatNew():boatUsed()).find(b=>b.key===k);
 const needLic=b=>!b.crew&&!(b.cat==='Kleinboot'&&b.price<6000*cpi())&&b.cat!=='Segelboot';
 const lenTxt=l=>l.toLocaleString('de-DE',{maximumFractionDigits:1})+' m';
 function boatLoan(b,ekq){const cash=Math.round(b.price*ekq),L=b.price-cash,n=10,i=.059;const rate=L>0?Math.round(L*i/(1-Math.pow(1+i,-n))):0;const other=S.assets.reduce((s,a)=>s+(a.left>0?a.rate||0:0),0),inc=netIncomeY();
- let why='';if(S.age<18)why='Boote kaufen kannst du ab 18.';else if(S.money<cash)why=`Es fehlen ${eur(cash-S.money)}.`;else if(L>0&&schufa())why='Die Bank lehnt ab: negativer Schufa-Eintrag.';else if(L>0&&rate+other>inc*.4)why='Die Bank lehnt ab: Die Raten wären zu hoch für dein Einkommen.';else if(needLic(b)&&!S.flags.boatLic)why='Dafür brauchst du den Sportbootführerschein (unter Freizeit).';return{cash,L,rate,n,why}}
-function boatPanel(){let h=`<button class="back" type="button" data-a="shop" data-x="">← Alle Läden</button>`;
+ let why='';if(S.age<18)why='Boote kaufen kannst du ab 18.';else if(S.money<cash)why=`Es fehlen ${eur(cash-S.money)}.`;else if(L>0&&schufa())why='Die Bank lehnt ab: negativer Schufa-Eintrag.';else if(L>0&&rate+other>inc*.4)why='Die Bank lehnt ab: Die Raten wären zu hoch für dein Einkommen.';else if(needLic(b)&&!S.flags.boatLic)why='Dafür brauchst du den Sportbootführerschein (unter Leben → Aktivitäten → Lernen).';return{cash,L,rate,n,why}}
+function boatPanel(){let h=`<button class="back" type="button" data-a="shop" data-x="">← Einkaufen</button>`;
  if(boatSel){const b=findBoat(boatSel);if(b){const tmp=Object.assign({},b,{port:boatPort,val:b.price});const costs=boatCosts(tmp),sum=costs.reduce((s,x)=>s+x[1],0);
   h=`<button class="back" type="button" data-a="bsel" data-x="">← Bootshafen</button><div class="info"><b>${b.maker} ${b.model}</b><span>${b.used?`Baujahr ${b.year} · ${b.cond}`:'Neu ab Werft'}</span></div>`;
   h+=`<div class="fin"><div><span>Kategorie</span><b>${b.cat}</b></div><div><span>Länge</span><b>${lenTxt(b.len)}</b></div><div><span>Antrieb</span><b>${b.drive}</b></div>${b.crew?'<div><span>Besatzung</span><b>Profi-Crew nötig</b></div>':''}<div class="tot"><span>Preis</span><b>${eur(b.price)}</b></div></div>`;
@@ -2697,7 +2723,7 @@ function boatPanel(){let h=`<button class="back" type="button" data-a="shop" dat
  h+=`<div class="seg"><button type="button" data-a="bmode" data-x="neu" class="${boatMode==='neu'?'on':''}">Neu ab Werft</button><button type="button" data-a="bmode" data-x="gebraucht" class="${boatMode==='gebraucht'?'on':''}">Gebraucht</button></div>`;
  const all=boatMode==='neu'?boatNew():boatUsed();const cats=BCAT.filter(c=>all.some(b=>b.cat===c));
  h+=`<div class="chips"><button type="button" data-a="bcat" data-x="alle" class="${boatCat==='alle'?'on':''}">Alle</button>${cats.map(c=>`<button type="button" data-a="bcat" data-x="${c}" class="${boatCat===c?'on':''}">${c}</button>`).join('')}</div>`;
- if(!S.flags.boatLic)h+='<p class="empty">Für die meisten Motorboote, Jetskis und Yachten ohne Crew brauchst du den Sportbootführerschein. Den machst du unter Freizeit → Lernen.</p>';
+ if(!S.flags.boatLic)h+='<p class="empty">Für die meisten Motorboote, Jetskis und Yachten ohne Crew brauchst du den Sportbootführerschein. Den machst du unter Leben → Aktivitäten → Lernen.</p>';
  h+=all.filter(b=>boatCat==='alle'||b.cat===boatCat).map(b=>`<button class="btn lst" type="button" data-a="bsel" data-x="${b.key}"><span><b>${b.maker} ${b.model}</b><small>${[b.cat,lenTxt(b.len),b.drive,b.used?'Baujahr '+b.year:'',b.cond||''].filter(Boolean).join(' · ')}</small></span><span class="meta">${eur(b.price)}</span></button>`).join('');
  return['Bootshafen',h]}
 function boatBuy(key,ek){const b=findBoat(key);if(!b)return['Das Boot ist schon verkauft.','bad'];const f=boatLoan(b,+ek);if(f.why)return[f.why,'bad'];
@@ -2959,10 +2985,10 @@ function careBudget(add,inc,exp){const c=S.care;if(!c||!c.mode)return;const cp=c
 function healthBudget(add,exp){const cp=cpi();let med=0;hS().forEach(d=>{if(d.gone||!d.tr||d.k==='krebs')return;const t=(ILLS[d.k].tr||[]).find(x=>x.k===d.tr);if(t&&t.y)med+=t.cost});
  if(med)add(exp,'Gesundheit: Medikamente & Therapie (Zuzahlung)',med*cp);
  if(S.age>=16&&S.alc)add(exp,`Alkohol (${ALC[S.alc][1].toLowerCase()})`,ALC[S.alc][2]*12*cp)}
-function healthPanel(){hS();const a=S.age;let h=`<button class="back" type="button" data-a="lsub" data-x="">← Freizeit</button>`;
+function healthPanel(){hS();const a=S.age;let h=`<button class="back" type="button" data-a="lsub" data-x="">← Leben</button>`;
  const f=S.fit??fitness();
  h+=`<div class="kpis"><div class="kpi"><span>Gesundheit</span><b>${S.stats.health} %</b></div><div class="kpi"><span>Fitness</span><b>${f} %</b></div>${a>=14?`<div class="kpi"><span>Rauchen</span><b>${S.flags.smoker?'Raucher'+me('','in'):'Nein'}</b></div><div class="kpi"><span>Alkohol</span><b>${a<16?'–':ALC[S.alc||0][1]}</b></div>`:''}</div>`;
- h+=`<p class="empty">${a<18?'Bewegung hält fit: Sport im Register „Sport“ stärkt die Gesundheit.':'Fitness ergibt sich aus deinem Sport-Abo (Finanzen → Ausgaben → Sport & Fitness), dem Rad als Verkehrsmittel und Sport im Register „Sport“.'} Gute Fitness senkt das Risiko für Herzinfarkt, Diabetes, Rückenleiden und Krebs.</p>`;
+ h+=`<p class="empty">${a<18?'Bewegung hält fit: Sport unter Aktivitäten stärkt die Gesundheit.':'Fitness ergibt sich aus deinem Sport-Abo (Geld → Budget → Ausgaben → Sport & Fitness), dem Rad als Verkehrsmittel und Sport unter Aktivitäten.'} Gute Fitness senkt das Risiko für Herzinfarkt, Diabetes, Rückenleiden und Krebs.</p>`;
  const dx=hS().filter(d=>!d.gone&&d.det);
  h+=`<h3>Diagnosen</h3>`+(dx.length?dx.map(d=>{const I=ILLS[d.k];const k=d.k==='krebs';const opts=k?[{k:'thera',l:'Weiter behandeln: OP, Chemo & Bestrahlung',cost:280}]:(I.tr||[]);
   const status=k?(d.tr?'in Behandlung':'unbehandelt'):d.tr?(I.ch?'gut eingestellt':'in Behandlung'):'unbehandelt';
@@ -3067,9 +3093,9 @@ function crimeYear(){const c=crS();c.heat=Math.floor(c.heat/2);
  S.queue.push({id:'knast',ctx:{}})}
 function jailPanel(){const j=S.jail;let h=info('Justizvollzugsanstalt',`Noch ${mtxt(j.m)} von ${mtxt(j.tot)} · wegen ${j.why}`);
  h+=`<div class="bar"><i style="width:${Math.round((j.tot-j.m)/j.tot*100)}%;background:var(--accent)"></i></div>`;
- h+=`<p class="empty">Im Gefängnis kannst du nicht arbeiten gehen, einkaufen oder ausgehen. Jedes Jahr entscheidest du, wie du die Zeit nutzt. Gute Führung kann dich nach zwei Dritteln der Strafe rausbringen. Besuch von Familie und Freunden ist im Tab „Soziales“ möglich.</p>`;
+ h+=`<p class="empty">Im Gefängnis kannst du nicht arbeiten gehen, einkaufen oder ausgehen. Jedes Jahr entscheidest du, wie du die Zeit nutzt. Gute Führung kann dich nach zwei Dritteln der Strafe rausbringen. Besuch von Familie und Freunden ist unter Menschen möglich.</p>`;
  return['JVA',h]}
-function crimePanel(){const c=crS(),a=S.age;let h=`<button class="back" type="button" data-a="lsub" data-x="">← Freizeit</button>`;
+function crimePanel(){const c=crS(),a=S.age;let h=`<button class="back" type="button" data-a="lsub" data-x="">← Leben</button>`;
  h+=`<p class="empty">Illegal und riskant. Wer erwischt wird, landet vor Gericht: Geldstrafe, Bewährung oder Gefängnis, je nach Tat und Vorstrafen. Ein Eintrag im Führungszeugnis verbaut Jobs wie Polizei, Lehrer, Bank, Pflege oder Arzt. Klugheit senkt das Risiko, Wiederholungstaten erhöhen es.</p>`;
  const recs=recActive(),bew=c.bew&&a<c.bew.until?c.bew:null;
  h+=`<div class="kpis"><div class="kpi"><span>Führungszeugnis</span><b>${fzActive()?'Eintrag':'sauber'}</b></div><div class="kpi"><span>Bewährung</span><b>${bew?'bis '+bew.until+' J.':'keine'}</b></div></div>`;
@@ -3563,7 +3589,7 @@ function bizPanel(){
  let h='<h3>Eigene Firma</h3>';const all=bzAll();
  if(S.hold&&!bizF)h+=bzHoldCard(S.biz);
  if(all.length&&!bizF){h+=all.map(f=>{const y=f.y;return btn('bizGo',f.n,`${BIZ[f.k].path[bzLevel(f)]} · ${num(bzEmp(f))} Beschäftigte${y?` · Vorjahr ${fmtM(y.rev)} Umsatz`:''}`,f.id)}).join('')+btn('bizMore','Weitere Firma gründen','du kannst mehrere Firmen besitzen','');return h}
- h+=`<p class="empty">Als Selbstständige${me('r','')} trägst du das Risiko selbst, kannst aber viel mehr verdienen als im Angestelltenjob. Nach der Gründung bekommt die Firma einen eigenen Reiter. Dort steuerst du alles vom Einkauf bis zum Personal oder gibst Bereiche an Leitungen ab.</p>`;
+ h+=`<p class="empty">Als Selbstständige${me('r','')} trägst du das Risiko selbst, kannst aber viel mehr verdienen als im Angestelltenjob. ${all.length?'Die neue Firma erscheint danach oben in der Firmenauswahl.':'Nach der Gründung bekommt die Firma einen eigenen Reiter.'} Dort steuerst du alles vom Einkauf bis zum Personal oder gibst Bereiche an Leitungen ab.</p>`;
  if(!bizF||bizF.pick)return h+Object.entries(BIZ).map(([k,T])=>{const why=bizReq(k);return btn('bizSel',T.l,why?why:`ab ${eur(Math.round(T.start*cpi()/1000)*1000)} · Risiko ${T.risk}`,k,!!why)}).join('')+(all.length?btn('bizSel','Zurück','',''):'');
  const T=BIZ[bizF.k],o=bizF,c=cpi(),pv=bzPreview(o),f=pv.f,r=pv.r;
  h+=`<div class="info"><b>${T.l}</b><span>${T.d}</span></div>`;
@@ -3616,7 +3642,7 @@ function bzLead(b,d){const h=b.heads[d],D=DEP[d],w=wix(),au=bzWho(b,d);
  if(!h&&bizPickD===d){const L=b.cand[d]||(b.cand[d]=bzCands(b,d)),e0=bizCalc(b).ebt;x+=`<span class="lead-m">Gewinn-Effekt laut Prognose, bevor die Leitung selbst umplant.</span>`+L.map((c,i)=>{const dv=bizCalc(Object.assign({},b,{heads:Object.assign({},b.heads,{[d]:c})})).ebt-e0;return`<button class="btn lst" type="button" data-a="bizHead" data-x="${d}|${i}"><span>${c.n}<small>Können ${c.s} % · ${eur(c.sal*w*1.21)} im Jahr</small></span><span class="meta">Gewinn<br><b class="${dv<0?'minus':'plus'}">${dv>=0?'+':'−'}${fmtM(Math.abs(dv))}</b></span></button>`}).join('')}
  return x+'</div>'}
 function bzAlerts(b,r){const T=BIZ[b.k],A=[],lim=bzLimit(b);
- if(r.cashEnd<-lim)A.push([`Pleite droht: Am Jahresende fehlen ${fmtM(-lim-r.cashEnd)} über die Kreditlinie hinaus. Senke Kosten, nimm unter Kapital einen Kredit auf oder lege Geld ein.`,'bad']);
+ if(r.cashEnd<-lim)A.push([`Pleite droht: Am Jahresende fehlen ${fmtM(-lim-r.cashEnd)} über die Kreditlinie hinaus. Senke Kosten, nimm unter Finanzen → Kapital einen Kredit auf oder lege Geld ein.`,'bad']);
  else if(r.cashEnd<0)A.push([`Das Firmenkonto rutscht ins Minus (${fmtM(r.cashEnd)}). Noch deckt das die Kreditlinie von ${fmtM(lim)}.`,'warn']);
  if(r.ebt<0)A.push([`Erwarteter Verlust: ${fmtM(-r.ebt)}.${b.yrs<2&&T.mode!=='startup'?' Am Anfang kennt dich kaum jemand, die Nachfrage wächst mit der Zeit.':''}`,'warn']);
  if(r.over>.8&&r.over<=1.05&&r.ownT>0)A.push([`Die Verwaltung braucht schon ${Math.round(r.over*100)} % deiner Zeit. Wenn die Firma weiter wächst, brauchst du Leute im Büro oder eine Geschäftsführung, die dir das abnimmt.`,'warn']);
@@ -3624,9 +3650,9 @@ function bzAlerts(b,r){const T=BIZ[b.k],A=[],lim=bzLimit(b);
  const low=BZ_ADM.filter(d=>r.cov[d]<.8&&r.nd[d]>.3);if(low.length)A.push([`Unterbesetzt: ${low.map(d=>`${DEP[d].l} (${Math.round(r.cov[d]*100)} %)`).join(', ')}. Das kostet Geld und Produktivität.`,'warn']);
  if(T.mode!=='startup'){const u=r.dem/Math.max(1,r.cap);if(u>1.12)A.push([`Die Nachfrage ist ${Math.round((u-1)*100)} % größer als deine Kapazität. Mehr Personal im Betrieb bringt mehr Umsatz.`,'warn']);else if(u<.75&&(b.staff.ops||0)>(T.mode==='place'?b.units*T.minE-(r.ownT>=1?1:0):0))A.push([`Dein Betriebspersonal ist nur zu ${Math.round(u*100)} % ausgelastet. Weniger Leute oder mehr Werbung lohnen sich.`,'warn'])}
  if(T.mode==='place'&&r.svc<.98)A.push([`Zu wenig Personal pro ${T.unit[0]}: Gäste warten, der Ruf leidet.`,'bad']);
- if(bzCoord(b.org,r.emp)<.96)A.push([`Die Struktur „${ORG[b.org].l}“ passt nicht mehr zu ${num(r.emp)} Beschäftigten. Wechsle unter Struktur auf „${ORG[bzOrgFit(r.emp)].l}“.`,'warn']);
+ if(bzCoord(b.org,r.emp)<.96)A.push([`Die Struktur „${ORG[b.org].l}“ passt nicht mehr zu ${num(r.emp)} Beschäftigten. Wechsle unter Team → Struktur auf „${ORG[bzOrgFit(r.emp)].l}“.`,'warn']);
  if(b.morale<40)A.push(['Die Stimmung im Team ist schlecht. Bessere Gehälter, Weiterbildung oder eine Personalleitung helfen.','warn']);
- if(T.mode==='startup'&&r.cashEnd<r.sOps*.5&&r.cashEnd>=-lim)A.push(['Das Geld reicht nicht mehr lange. Suche unter Kapital Investoren.','warn']);
+ if(T.mode==='startup'&&r.cashEnd<r.sOps*.5&&r.cashEnd>=-lim)A.push(['Das Geld reicht nicht mehr lange. Suche unter Finanzen → Kapital Investoren.','warn']);
  return A}
 function bzPL(b,y){const R0=[['Umsatz',y.rev],['Waren & Material',-y.mat],['Personal Betrieb',-y.sOps]];if(y.sOv)R0.push(['Personal Verwaltung',-y.sOv]);if(y.sH)R0.push(['Leitungen',-y.sH]);
  R0.push([BIZ[b.k].mode==='place'?'Miete & Nebenkosten':'Miete, Fahrzeuge, Büros',-y.fix]);if(y.mk)R0.push(['Werbung',-y.mk]);if(y.train+y.itc)R0.push(['Weiterbildung & IT',-(y.train+y.itc)]);if(y.turn)R0.push(['Fluktuation & Recruiting',-y.turn]);if(y.stb)R0.push(['Steuerberater',-y.stb]);if(y.err>100)R0.push(['Fehler durch Unterbesetzung',-y.err]);if(y.corp)R0.push(['Gemeinkosten, Aufsichtsrat, Börse',-y.corp]);if(y.gf)R0.push(['Mein Geschäftsführergehalt',-y.gf]);
@@ -3648,7 +3674,7 @@ function bzUeb(b,r){const T=BIZ[b.k],y=b.y,lv=bzSC(r.emp,b.lastRev||r.rev);let h
  else if(T.side)h+=btn('bizRole','Nur noch nebenbei','weniger Zeit, Platz für einen Job','side');
  if(BZ_HEADS.some(d=>(b.heads[d]||b.heads.ceo)&&b.mode[d]!=='auto'))h+=btn('bizAll','Alles abgeben','überall Automatik, wo jemand verantwortlich ist','');
  if(b.erb&&S.age<b.erb.until)h+=`<p class="alert warn">Geerbte Firma: Verkaufst oder schließt du sie vor deinem ${b.erb.until}. Geburtstag, zahlst du ${fmtM(b.erb.t)} Erbschaftsteuer nach.</p>`;
- h+=willPanel(0);
+ if(S.age>=18){const wh=willHeir();h+=btn('goto','Nachfolge & Testament',wh?`Alleinerb${gx(wh,'e','in')}: ${wh.first} · ändern unter Menschen`:'Wer deine Firmen erbt, legst du unter Menschen fest','people|nach')}
  return h}
 function bzStruktur(b,r){const emp=r.emp,fit=bzOrgFit(emp);let h='<h3>Struktur</h3>';
  h+=`<div class="sublbl">Organisationsform</div><div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${Object.entries(ORG).map(([k,o])=>`<button type="button" data-a="bizOrg" data-x="${k}" class="${b.org===k?'on':''}"${emp<o.min&&b.org!==k?' disabled':''}>${o.l}</button>`).join('')}</div>`;
@@ -3668,10 +3694,10 @@ function bzPersonal(b,r){const T=BIZ[b.k],ov=BZ_OVER.reduce((a,d)=>a+(b.staff[d]
  h+=`<div class="kpis">${bzKpi('Beschäftigte',num(r.emp),1)}${bzKpi('Personalkosten',r.sOps+r.sOv+r.sH)}${bzKpi('Stimmung',b.morale+' %',1)}${bzKpi('Fluktuation',Math.round(r.turnR*100)+' % im Jahr',1)}</div>`;
  h+=`<p class="empty">${num(b.staff.ops||0)} im Betrieb, ${num(ov)} in der Verwaltung, ${hn} in Leitungen${r.ownT>0?', dazu du selbst':''}.</p>`;
  h+=`<div class="sublbl">${T.ops} · ${num(b.staff.ops||0)} von höchstens ${num(b.units*T.unitCapE)}</div>`+bzStaffChips(b,r,'ops');
- if(T.mode!=='startup'){const u=r.dem/Math.max(1,r.cap);h+=`<p class="empty">${u>1.08?`Die Nachfrage ist ${Math.round((u-1)*100)} % größer als das, was dein Team schafft.`:u<.8?`Dein Team ist nur zu ${Math.round(u*100)} % ausgelastet.`:'Personal und Nachfrage passen gut zusammen.'} Mehr Platz schaffen neue ${T.unit[1]} unter Betrieb.</p>`}
+ if(T.mode!=='startup'){const u=r.dem/Math.max(1,r.cap);h+=`<p class="empty">${u>1.08?`Die Nachfrage ist ${Math.round((u-1)*100)} % größer als das, was dein Team schafft.`:u<.8?`Dein Team ist nur zu ${Math.round(u*100)} % ausgelastet.`:'Personal und Nachfrage passen gut zusammen.'} Mehr Platz schaffen neue ${T.unit[1]} unter Betrieb → Standorte.</p>`}
  else h+=`<p class="empty">Jeder Entwickler kostet rund ${eur(T.sal*wix()*1.21)} im Jahr. Mehr Leute machen das Produkt schneller fertig, verbrennen aber Geld.</p>`;
  h+=`<div class="sublbl">Gehaltsniveau</div>`+bzSeg('salL',b.set.salL,BZ_SAL,!!ha)+`<div class="sublbl">Weiterbildung</div>`+bzSeg('train',b.set.train,BZ_TR,!!ha);
- h+=`<p class="empty">Bessere Gehälter und Weiterbildung heben Stimmung und Produktivität, kosten aber. Schlechte Stimmung treibt die Fluktuation hoch. Die Verwaltung besetzt du unter Struktur.</p>`;
+ h+=`<p class="empty">Bessere Gehälter und Weiterbildung heben Stimmung und Produktivität, kosten aber. Schlechte Stimmung treibt die Fluktuation hoch. Die Verwaltung besetzt du unter Team → Struktur.</p>`;
  return h+bzLead(b,'hr')}
 function bzEinkauf(b,r){const T=BIZ[b.k];if(T.mode==='startup')return'';const a=!!bzWho(b,'ek'),rv=b.rv&&b.rv.u>S.age;let h='<h3>Einkauf</h3>';
  h+=`<div class="fin">${bzRow('Wareneinsatz dieses Jahr',-r.mat)}<div><span>Anteil am Umsatz</span><b>${r.rev>0?Math.round(r.mat/r.rev*100):0} %</b></div><div><span>Mengenrabatt durch Größe</span><b>${Math.round(r.disc*100)} %</b></div><div><span>Einkauf besetzt</span><b class="${r.cov.ek<.8?'minus':''}">${Math.round(r.cov.ek*100)} %</b></div>${rv?`<div><span>Rahmenvertrag bis Alter ${b.rv.u}</span><b class="plus">−${Math.round((1-b.rv.f)*100)} %</b></div>`:''}</div>`;
@@ -3729,7 +3755,7 @@ function bzFinanzen(b,r){const T=BIZ[b.k],c=cpi(),w=wix(),lim=bzLimit(b),rt=bzRa
  h+=grp('Prognose dieses Jahr im Detail',bzPL(b,r),false);
  h+=bzLead(b,'fi');
  return h+btn('bizSell',(b.own??1)<1?'Anteile verkaufen':'Firma verkaufen',`ca. ${fmtM(Math.round(eq*(b.own??1)/1000)*1000)}, vor Steuern`,'',eq<=0)+btn('bizClose','Firma schließen',b.form==='eu'?'Inventar wird verkauft, Schulden zahlst du':'Restgeld wird ausgezahlt','')}
-function bizTab(){const b=S.biz;if(b&&bzAllOn&&bzCanAll()&&!S.jail)return bzGesTab();bzAllOn=false;if(!b)return['Firma','<p class="empty">Du hast gerade keine eigene Firma. Gründen kannst du unter Beruf im Bereich Firma.</p>'];
+function bizTab(){const b=S.biz;if(b&&bizF&&!S.jail)return['Neue Firma',bzSwitch(b)+bizPanel().replace('<h3>Eigene Firma</h3>','')];if(b&&bzAllOn&&bzCanAll()&&!S.jail)return bzGesTab();bzAllOn=false;if(!b)return['Firma','<p class="empty">Du hast gerade keine eigene Firma. Gründen kannst du unter Karriere im Register Gründen.</p>'];
  const r=bizCalc(b);if(S.jail)return[b.n,`<p class="empty">Aus dem Gefängnis heraus kannst du die Firma nicht führen. Sie läuft ohne dich weiter.</p>`+bzUeb(b,r).replace(/^<h3>Übersicht<\/h3>/,'')];
  if(b.parent&&bzFind(b.parent)){}
  return[b.n,bzSwitch(b)+bzUeb(b,r)+bzFirmsBlock(b)+bzMarkt(b,r)+bzStruktur(b,r)+bzPersonal(b,r)+bzEinkauf(b,r)+bzVertrieb(b,r)+bzBetrieb(b,r)+bzBuch(b,r)+bzFinanzen(b,r)]}
@@ -3927,14 +3953,14 @@ function bzHoldCard(b){const c=cpi();let h='';
   h+=`<div class="chips"><button type="button" data-a="holdEnd">Holding auflösen</button></div></div>`}
  return h}
 function bzSwitch(b){const all=bzAll().sort((x,y)=>x.id.localeCompare(y.id,'de',{numeric:true}));const sh=n=>n.replace(/ (GmbH|AG|SE)$/,'');
- return`<div class="fsw">${bzCanAll()?`<button type="button" data-a="bizAllV" class="all${bzAllOn?' on':''}">Alle Firmen</button>`:''}${all.map(f=>`<button type="button" data-a="bizSw" data-x="${f.id}" class="${!bzAllOn&&f===b?'on':''}">${sh(f.n)}${f.parent?' · Tochter':''}</button>`).join('')}<button type="button" data-a="bizMore">+ Firma</button></div>`}
+ return`<div class="fsw">${bzCanAll()?`<button type="button" data-a="bizAllV" class="all${bzAllOn&&!bizF?' on':''}">Alle Firmen</button>`:''}${all.map(f=>`<button type="button" data-a="bizSw" data-x="${f.id}" class="${!bzAllOn&&!bizF&&f===b?'on':''}">${sh(f.n)}${f.parent?' · Tochter':''}</button>`).join('')}<button type="button" data-a="bizMore" class="${bizF?'on':''}">+ Firma</button></div>`}
 const HOLD_ACT={
  holdNew(){if(S.hold)return;const c=cpi(),v=Math.round(26200*c);if(S.money<v)return['Dafür fehlt dir Geld.','bad'];S.money-=v;S.hold={n:`${S.last} Holding GmbH`,cash:Math.round(25000*c),since:S.age,inv:v};return ok2(`Ich gründe die ${S.hold.n}. Gewinne meiner Kapitalgesellschaften fließen ab jetzt dorthin.`)},
  holdOut(x){const H=S.hold;if(!H)return;const v=Math.min(+x,Math.round(H.cash));if(!(v>0))return;H.cash-=v;const t=Math.round(v*.26375);S.money+=v-t;return`Meine ${H.n} zahlt mir ${fmtM(v)} aus. Nach Abgeltungsteuer bleiben ${fmtM(v-t)}.`},
  holdIn(x){const H=S.hold,b=S.biz;if(!H||!b)return;const v=Math.min(+x,Math.round(H.cash));if(!(v>0))return;H.cash-=v;b.cash+=v;b.inv=(b.inv||0)+v;return`Meine ${H.n} legt ${fmtM(v)} in ${b.n} ein.`},
  holdEnd(){const H=S.hold;if(!H)return;const v=Math.max(0,Math.round(H.cash)),t=Math.round(Math.max(0,v-(H.inv||0))*.26375);S.money+=v-t;S.hold=null;return`Ich löse die ${H.n} auf.${v?` Ausgezahlt werden ${fmtM(v-t)} nach Steuern.`:''}`},
- bizSw(x){bzAllOn=false;bzUse(x);SUBT.biz=SUBT.biz||'ueb'},
- bizMore(){bizF={pick:1};if(curTab!=='work'){SUBT.work='firma';setTimeout(()=>openSheet('work'),0)}},
+ bizSw(x){bzAllOn=false;bizF=null;bzUse(x);SUBT.biz=SUBT.biz||'ueb'},
+ bizMore(){bizF={pick:1};bzAllOn=false;if(curTab!=='biz'&&curTab!=='work'){SUBT.work='firma';setTimeout(()=>openSheet(S.biz?'biz':'work'),0)}},
  bizCo(x){bizCo=bizCo===x?null:x},
  bizBuy(x){const[id,mode]=x.split('|');return bzBuy(id,mode)}
 };
@@ -4081,10 +4107,10 @@ function bzGesKap(){const O=bzOrder(),c=cpi();let h='<h3>Kapital</h3>';
  h+=`<div class="sublbl">Geld und Werte je Firma</div><div class="bhT k${kd?' kd':''}"><div><span>Firma</span><b>Konto</b>${kd?'<b>Kredite</b>':''}<b>Dein Wert</b></div>${R.map(x=>`<div><span>${bzShort(x.f.n)}${x.f.parent?'<small>Tochterfirma</small>':(x.f.own??1)<1?`<small>dein Anteil ${Math.round(x.f.own*100)} %</small>`:''}</span><b class="${x.cash<0?'minus':''}">${fmtM(x.cash)}</b>${cr(x.debt)}<b>${x.f.parent?'<i class="mut">in Mutter</i>':fmtM(x.val)}</b></div>`).join('')}<div class="sum"><span>Zusammen</span><b>${fmtM(T.cash)}</b>${cr(T.debt)}<b>${fmtM(T.val)}</b></div></div>${kd?'':'<p class="empty">Keine deiner Firmen hat Bankkredite.</p>'}`;
  h+=`<div class="fin">${bzRow('Wert deiner Firmen',T.val)}${S.hold?bzRow('Kasse der Holding',S.hold.cash):''}${bzRow('Dein Firmenvermögen',T.val+(S.hold?S.hold.cash:0),'tot')}</div>`;
  const pay=O.filter(([f])=>bzTop(f)&&f.payQ).map(([f])=>`${bzShort(f.n)} ${['','25','50','75'][f.payQ]} %`);
- h+=`<p class="empty">${pay.length?`Jedes Jahr automatisch ausgeschüttet wird bei: ${andJoin(pay)}. `:'Keine Firma schüttet automatisch aus. '}Ausschüttungen, Kredite und Einlagen stellst du bei der jeweiligen Firma im Bereich Kapital ein.</p>`;
+ h+=`<p class="empty">${pay.length?`Jedes Jahr automatisch ausgeschüttet wird bei: ${andJoin(pay)}. `:'Keine Firma schüttet automatisch aus. '}Ausschüttungen, Kredite und Einlagen stellst du bei der jeweiligen Firma unter Finanzen → Kapital ein.</p>`;
  return h}
 function bzGesTab(){return['Alle Firmen',bzSwitch(S.biz)+bzGesUeb()+bzGesFin()+bzGesKap()]}
-const BUCH_ACT={bzBh(x){bzBhV=x==='plan'?'plan':'ist'},bizAllV(){if(bzCanAll())bzAllOn=true}};
+const BUCH_ACT={bzBh(x){bzBhV=x==='plan'?'plan':'ist'},bizAllV(){if(bzCanAll()){bzAllOn=true;bizF=null}}};
 /* ---------- Geldanlage: freie Beträge und Vermögensverwaltung ---------- */
 /* Beträge wie 2500, 2.500, 2.500,50, 10k, 2,5 Mio verstehen */
 function parseAmt(s){s=String(s||'').toLowerCase().replace(/€|eur|\s/g,'');if(!s)return NaN;let m=1;
@@ -4236,7 +4262,7 @@ const PANELS={
   if(S.track)h+=btn('study','Fleißig lernen','+ Klugheit')+btn('drop',S.track?`${trkName(S.track).split(' ')[0]} abbrechen`:'Abbrechen','unwiderruflich');
   if(S.job){const j=S.job;h+=info(jt(j),`${eur(j.sal)} im Jahr${(j.tz||1)<1?`, in Teilzeit ${eur(j.sal*j.tz)}`:''}${heute(j.sal)?` (${heute(j.sal)})`:''}${j.part?' · Nebenjob':` · Leistung ${j.perf} %`} · seit ${j.years} J.`)+(j.part?'':btn('hard','Härter arbeiten','+ Leistung, kostet Kraft')+btn('raise','Gehaltserhöhung fordern',ladderOf(j)?`bis ca. ${eur(jobCap(JOBS.find(k=>k.id===j.id),j))} in dieser Stufe`:''))+btn('quit','Kündigen','ohne neuen Job')+(j.part?'':careerBox(j))}
   if(S.retired)h+=info(me('Rentner','Rentnerin'),`${eur(S.pension)} Rente im Jahr`);
-  h+=bizPanel();
+  if(!S.biz)h+=bizPanel();
   if(!S.school&&!S.track&&!S.retired&&a>=16){
    const abi=S.edu.includes('Abitur');let w='';
    if(!abi)w+=btn('edu','Abitur nachholen','Abendschule · 3 J.','abi|');
@@ -4256,7 +4282,7 @@ const PANELS={
    if(no.length)h+=grp(`Weitere Stellen · ${no.length} mit fehlenden Voraussetzungen`,no.map(jobBtn).join(''));
   }
   if(S.edu.length)h+=`<h3>Abschlüsse</h3><ul class="tags">${S.edu.map(e=>`<li>${eduL(e)}</li>`).join('')}</ul>`;
-  return[S.school?'Schule':S.track?TRK[S.track.type]:S.retired?'Ruhestand':'Beruf',h];
+  return[workLbl(),h];
  },
  people(){return peoplePanel()},
  act(){
@@ -4269,7 +4295,7 @@ const PANELS={
   if(S.age>=18){const ls=lotState();h+=`<h3>Glücksspiel</h3>`+btn('lsub','Lotto-Annahmestelle',`Jackpot ${(ls.l649.jp*cpi()/1e6).toLocaleString('de-DE',{maximumFractionDigits:1})} Mio. € · Eurojackpot ${(ls.euro.jp*cpi()/1e6).toLocaleString('de-DE',{maximumFractionDigits:0})} Mio. €`,'lotto')}
   if(S.age>=10)h+=`<h3>Illegales</h3>`+btn('lsub','Krumme Dinger',fzActive()?'Eintrag im Führungszeugnis':'riskant','crime');
   ACAT.filter(c=>c!=='Gesundheit').forEach(c=>{const v=ACTS.filter(a=>a.c===c&&S.age>=a.min&&(!a.max||S.age<=a.max)&&(!a.show||a.show()));if(v.length)h+=`<h3>${c}</h3>`+v.map(a=>btn('do',a.l,a.cost?eur(px(a.cost)):'gratis',a.id,px(a.cost)>S.money)).join('')});
-  return['Freizeit',h||'<p class="empty">Noch zu klein für Ausflüge.</p>'];
+  return['Leben',h||'<p class="empty">Noch zu klein für Ausflüge.</p>'];
  },
  shop(){
   if(S.jail)return jailPanel();
@@ -4278,7 +4304,7 @@ const PANELS={
   if(curShop==='marina')return boatPanel();
   if(curShop==='gebraucht')return carUsedPanel();
   if(curShop){
-   const sh=SHOPS[curShop];let h=`<button class="back" type="button" data-a="shop" data-x="">← Alle Läden</button><p class="empty">${sh.note} Preise ungefähr wie im Handel.</p>`;
+   const sh=SHOPS[curShop];let h=`<button class="back" type="button" data-a="shop" data-x="">← Einkaufen</button><p class="empty">${sh.note} Preise ungefähr wie im Handel.</p>`;
    let lastB='';const bs=S.flags.bs||{},tot=Object.values(bs).reduce((a,b)=>a+b,0);
    if(sh.brand)h+=`<div class="duo">${info('Kontostand',eur(S.money))}${info('Kaufhistorie',eur(bs[sh.brand]||0))}</div>`;
    h+=sh.items.filter(it=>!it.max||S.age<=it.max).map(it=>{const owned=it.one!==false&&!(it.cons??sh.cons)&&S.assets.some(a=>a.id===it.id);const cons=(it.cons??sh.cons)&&S.used['buy'+it.id];const lic=sh.lic&&!S.flags.license;
@@ -4293,29 +4319,30 @@ const PANELS={
   return['Läden',`<p class="empty">Kontostand: <b>${eur(S.money)}</b></p>`+G.map(([g,l])=>`<h3>${l}</h3><div class="shops">`+Object.entries(SHOPS).filter(([k,x])=>(x.g||'alltag')===g).map(([k,x])=>`<button class="shop${x.brand?' lux':''}" type="button" data-a="shop" data-x="${k}" ${S.age<x.min?'disabled':''}><b>${x.l}</b><span>${S.age<x.min?'ab '+x.min+' Jahren':x.sub}</span></button>`).join('')+'</div>').join('')];
  },
  own(){
+  if(curShop&&!S.jail)return PANELS.shop();
   let h='';
   if(S.age>=17){const hs=housing();h+=`<h3>Wohnen</h3>`+info(HOME[hs],hs==='eigen'?'Keine Miete, nur Nebenkosten.':hs==='eltern'?'Günstig, aber wenig Freiheit.':hs==='wg'?'Geteilte Küche, kleine Miete.':'Eigene vier Wände zur Miete.');
-   if(hs==='eigen'){const hm=S.assets.find(a=>a.home);if(hm)h+=`<p class="empty">Ich wohne in: ${hm.l}.${hm.immo?' Umbauen und modernisieren kannst du unter Ausbau.':''}</p>`}
-   else if(S.age>=18)h+=`<p class="empty">Im eigenen Haus oder in der eigenen Wohnung kannst du später umbauen und modernisieren. Kaufen kannst du beim Immobilienmakler unter Läden.</p>`;
+   if(hs==='eigen'){const hm=S.assets.find(a=>a.home);if(hm)h+=`<p class="empty">Ich wohne in: ${hm.l}.${hm.immo?' Umbauen und modernisieren kannst du weiter unten unter Zuhause ausbauen.':''}</p>`}
+   else if(S.age>=18)h+=`<p class="empty">Im eigenen Haus oder in der eigenen Wohnung kannst du später umbauen und modernisieren. Kaufen kannst du beim Immobilienmakler unter Einkaufen.</p>`;
    if(hs==='mietobj'){const r=S.rental;h+=`<div class="fin"><div><span>${r.l}</span><b></b></div><div><span>Warmmiete</span><b>${eur(r.kalt+r.nk)}/Monat</b></div><div><span>Kaution hinterlegt</span><b>${eur(r.kaution)}</b></div><div><span>Mieter seit</span><b>${S.age-r.since} J.</b></div></div>`}
    if(S.age>=18)h+=btn('findnew','Wohnung oder Haus mieten','Mietmarkt in allen Orten','');
    h+=['eltern','wg','miete'].filter(k=>k!==hs).map(k=>btn('move',k==='eltern'?'Zurück zu den Eltern ziehen':k==='wg'?'In ein WG-Zimmer ziehen':'Eine eigene Wohnung mieten',k==='wg'?`${eur(4200*wix()/12)} Miete im Monat`:k==='miete'?`${eur(7800*wix()/12)} Miete im Monat`:'keine Miete',k,k==='eltern'&&!parents().length)).join('')}
   h+=hupgPanel();
-  h=wardrobe()+h;
+  if(!S.jail)h+=shopGrid();
   const im=S.assets.filter(x=>x.immo),ot=S.assets.filter(x=>!x.immo&&!wsp(x)&&!x.boat&&x.cat!=='kredit'),bt=S.assets.filter(x=>x.boat);
-  const wr=S.assets.filter(x=>wsp(x));if(wr.length)h+='<h3>Kleidung & Schmuck verkaufen</h3>'+wr.map(x=>btn('sell',x.l,`Ankauf ${eur(x.val*(x.dep<0?.9:({mode:.55,schmuck:.75}[x.cat]??.7)))}`,String(x.uid))).join('');
-  if(bt.length)h+=`<h3>Boote & Yachten · ${bt.length}</h3>`+bt.map(boatCard).join('');
-  if(im.length)h+=`<h3>Immobilien · ${im.length}</h3>`+immoPortfolio(im)+im.map(immoCard).join('');
   if(ot.length)h+='<h3>Mein Besitz</h3>'+ot.map(x=>btn('sell',x.l,`Wert ${eur(x.val)}${x.left?` · noch ${x.left} Raten`:''} · Ankauf ${eur(x.val*(x.dep<0?.9:({mode:.55,schmuck:.75,elek:.35,auto:.8,rad:.6}[x.cat]??.7)))}`,String(x.uid))).join('');
-  if(!S.assets.some(x=>x.cat!=='kredit'))h+=`<p class="empty">${S.age<8?'Mein Besitz: ein Kuscheltier und eine Brotdose.':'Noch besitze ich nichts Größeres. Einkaufen kann ich unter Läden.'}</p>`;
+  if(!S.assets.some(x=>x.cat!=='kredit'))h+=`<h3 data-s="besitz">Mein Besitz</h3><p class="empty">${S.age<8?'Mein Besitz: ein Kuscheltier und eine Brotdose.':'Noch besitze ich nichts Größeres. Einkaufen kann ich im Register Einkaufen.'}</p>`;
+  if(bt.length)h+=`<h3>Boote & Yachten · ${bt.length}</h3>`+bt.map(boatCard).join('');
+  h+=wardrobe();
+  const wr=S.assets.filter(x=>wsp(x));if(wr.length)h+='<h3>Kleidung & Schmuck verkaufen</h3>'+wr.map(x=>btn('sell',x.l,`Ankauf ${eur(x.val*(x.dep<0?.9:({mode:.55,schmuck:.75}[x.cat]??.7)))}`,String(x.uid))).join('');
+  if(im.length)h+=`<h3>Immobilien · ${im.length}</h3>`+immoPortfolio(im)+im.map(immoCard).join('');
   return['Besitz',h];
  },
  fin(){
   if(finSub==='boerse')return boersePanel();
   const bg=budget();const debt=S.assets.reduce((s,a)=>s+debtOf(a),0)+(S.stud||0);
   const things=S.assets.reduce((s,a)=>s+a.val,0);const worth=netWorth();
-  let h=`<div class="kpis">${kpi('Kontostand',S.money)}${kpi('Depots',(S.depot||0)+(S.port?portVal():0))}${kpi('Sachwerte',things)}${kpi('Restschulden',-debt)}</div>`;
-  h+=`<div class="info worth"><span>Nettovermögen</span><b class="${worth<0?'minus':''}">${eur(worth)}</b></div>`;
+  let h=`<div class="info worth"><span>Nettovermögen</span><b class="${worth<0?'minus':''}">${eur(worth)}</b></div>`+vmBilanz();
   if(S.insolv)h+=info('Privatinsolvenz',`Wohlverhaltensphase bis Alter ${S.insolv.until}. Einkommen über dem Pfändungsfreibetrag geht an die Gläubiger. Kredite gibt es bis Alter ${S.flags.schufa} nicht.`);
   else if(schufa())h+=info('Schufa-Eintrag',`Bis Alter ${S.flags.schufa} gibt es keine Kredite, und Vermieter lehnen ab.`);
   if(S.money<0&&S.age>=18&&!S.insolv)h+=info('Konto im Minus',`Dispo: ${eur(-S.money)} von ${eur(dispoLimit())} genutzt, 12 % Zinsen. Liegt das Konto am Jahresende über dem Limit, kündigt die Bank und verwertet Depots und Besitz.`);
@@ -4334,8 +4361,9 @@ const PANELS={
   if(debt)h+='<h3>Kredite</h3>'+(S.stud?info('Studienkredit (KfW)',`${eur(S.stud)} · 6,5 % Zins · Rückzahlung beginnt nach dem Studium`):'')+S.assets.filter(a=>a.left>0).map(a=>info(a.l,`${eur(a.rate)} im Jahr · noch ${a.left} Raten · Restschuld ${eur(debtOf(a))}${a.i?` · Zins ${(a.i*100).toFixed(1).replace('.',',')} %`:''}`)).join('');
   const led=(S.ledger||[]).filter(t=>t.age>=S.age-1).slice().reverse();
   h+=`<h3>Kontoauszug</h3>`+(led.length?`<div class="fin led">${led.map(t=>`<div><span><i>${t.age} J.</i> ${t.l}</span><b class="${t.v<0?'minus':'plus'}">${t.v>0?'+':'−'}${eur(Math.abs(t.v))}</b></div>`).join('')}</div>`:'<p class="empty">Noch keine Buchungen.</p>');
-  return['Finanzen',h];
- }
+  return['Geld',h];
+ },
+ lage(){return lagePanel()}
 };
 
 /* ---------- Soziales ---------- */
@@ -4468,28 +4496,6 @@ function groupDo(x){const[g,k]=x.split('|');const a=GACT[g].find(z=>z[0]===k);if
  if(k==='party'&&chance(.25))extra+=' Ein paar neue Gesichter waren auch da.';
  if(!came.length)return[`${a[1]}: Am Ende ist niemand gekommen.`,'bad'];
  return ok2(`${a[1]} mit ${came.length===L.length?(g==='fam'?'der ganzen Familie':'allen Freunden'):came.map(p=>p.first).join(', ')}.${fans.length?` Besonders ${fans.slice(0,3).join(', ')} ${fans.length>1?'waren':'war'} begeistert.`:''} Beziehung zu allen +${lo}${hi>lo?` bis +${hi}`:''}.${no.length?` Abgesagt: ${no.join(', ')}.`:''}${extra}`)}
-function peoplePanel(){
- let h='';const si=socialInfo();
- h+=`<div class="soc"><div class="soc-k">${[['Beziehung',si.pt?(si.pt.role==='ehe'?'verheiratet':si.pt.engaged?'verlobt':'in einer Beziehung'):'Single'],['Enge Freunde',si.close],['Kinder',si.kids]].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div><p>${si.notes.join(' · ')||'Noch keine Wirkung. Freunde und Familie machen glücklich.'}</p></div>`;
- if(S.age>=10){const mi=S.myInts||[];h+=`<div class="seg-l">Meine Interessen (bis zu 3) · gemeinsame Interessen machen Freundschaften stabiler</div><div class="chips">${INTS.map(i=>`<button type="button" data-a="myint" data-x="${i}" class="${mi.includes(i)?'on':''}">${i}</button>`).join('')}</div>`}
- const mo=meetOpts();if(mo.length||(S.age>=16&&!partner())||(S.age>=25&&S.age<=62))h+='<h3>Kontakte knüpfen</h3>';if(mo.length)h+=`<div class="shops">${mo.map(k=>`<button class="shop" type="button" data-a="meetp" data-x="${k}" ${S.used['meetp'+k]?'disabled':''}><b>${MEET[k][0]}</b><span>${S.used['meetp'+k]?'dieses Jahr schon':'neue Freunde finden'+(MEET[k][1]?' · '+eur(px(MEET[k][1])):'')}</span></button>`).join('')}</div>`;
- if(S.age>=16&&!partner()){h+=`<div class="seg-l">Ich interessiere mich für</div><div class="seg">${[['frauen','Frauen'],['maenner','Männer'],['egal','Alle']].map(([v,l])=>`<button type="button" data-a="pref" data-x="${v}" class="${S.pref===v?'on':''}">${l}</button>`).join('')}</div>`+dagePanel()+btn('meet','Jemanden kennenlernen','Date')+(S.age>=18?btn('dapp','Dating-App','3 Profile · '+eur(px(15)),'',S.money<px(15)):'')}
- if(S.age>=25&&S.age<=62){if(S.adopt){const A=ADOPT[S.adopt.t];h+=`<div class="info"><b>Antrag beim Jugendamt: ${A.l}</b><span>${S.adopt.t==='pflege'?'Das Jugendamt sucht ein passendes Kind.':`Die Wartezeit läuft. Ein Vorschlag kommt etwa mit ${S.adopt.at} Jahren.`}</span></div>`+btn('adoptCancel','Antrag zurückziehen','','')}else if(S.adoptNo&&S.age<S.adoptNo)h+=btn('adoptStart','Adoption oder Pflegekind',`neuer Antrag ab ${S.adoptNo} Jahren`,'',true);else h+=btn('adoptStart','Adoption oder Pflegekind','Antrag beim Jugendamt','')}
- const ord={ehe:0,partner:0,kind:1,mutter:2,vater:2,geschw:3,freund:4,haustier:5};
- const sec=(t,arr)=>arr.length?`<h3>${t}</h3>`+arr.map(personCard).join(''):'';
- const vis=S.people.filter(p=>!p.gone);
- h+=groupBox('fam');
- h+=sec('Partner',vis.filter(p=>p.alive&&(p.role==='partner'||p.role==='ehe')));
- if(S.preg)h+=`<p class="empty">Ein Baby ist unterwegs! Geburt mit ${S.preg.due} Jahren.</p>`;
- h+=sec('Kinder',vis.filter(p=>p.role==='kind').sort((a,b)=>b.alive-a.alive||b.age-a.age));
- h+=sec('Familie',vis.filter(p=>['mutter','vater','geschw'].includes(p.role)).sort((a,b)=>b.alive-a.alive));
- h+=willPanel(1);
- h+=groupBox('frd');
- h+=sec('Freunde',vis.filter(p=>p.role==='freund').sort((a,b)=>b.alive-a.alive||(b.bff?1:0)-(a.bff?1:0)||b.rel-a.rel));
- h+=sec('Haustiere',vis.filter(p=>p.role==='haustier'));
- if(S.ancestors.length)h+='<h3>Vorfahren</h3>'+S.ancestors.map(a=>info(a.name,`${a.from} – ${a.to}`)).join('');
- return['Menschen',h];
-}
 const FACT=[['kaffee','Kaffee trinken',5,'Kochen'],['kino','Ins Kino',12,'Kunst & Kultur'],['essen','Essen gehen',40,'Kochen'],['sport','Zusammen Sport',0,'Sport'],['zocken','Zusammen zocken',0,'Gaming'],['feiern','Feiern gehen',60,'Party'],['konzert','Aufs Konzert',70,'Musik'],['natur','Wandern',0,'Natur'],['urlaub','Gemeinsamer Urlaub',900,'Reisen']];
 function pActs(p){
  const id=p.id;let h='';
@@ -4575,7 +4581,7 @@ const SHOPS={
   {id:'rost',l:'Kleinwagen, Baujahr 2009',p:2500,up:1400,happy:2,used:1},{id:'kompakt',l:'Kompaktwagen, 8 Jahre alt',p:8500,up:1700,happy:4,used:1},
   {id:'kombialt',l:'Kombi mit 160.000 km',p:11000,up:2100,happy:4,used:1},{id:'cabrio',l:'Cabrio, 6 Jahre alt',p:19000,up:2200,happy:8,used:1},
   {id:'oldie',l:'Oldtimer, Baujahr 1972',p:34000,up:2000,happy:10,used:1,dep:-.04,hint:'gewinnt an Wert'}]},
- klamotten:{l:'Klamottenladen',sub:'Mode für jeden Tag',min:10,cat:'mode',dep:.35,note:'Alles, was du hier kaufst, landet in deinem Kleiderschrank unter Besitz und lässt sich anziehen. Designermode gibt es in den Boutiquen.',items:[
+ klamotten:{l:'Klamottenladen',sub:'Mode für jeden Tag',min:10,cat:'mode',dep:.35,note:'Alles, was du hier kaufst, landet in deinem Kleiderschrank unter Besitz → Sachen und lässt sich anziehen. Designermode gibt es in den Boutiquen.',items:[
   {id:'shirts',l:'Basic-Shirts im Dreierpack',p:40,looks:1},{id:'socken',l:'Socken & Unterwäsche',p:35,happy:1,cons:1},{id:'jeans',l:'Jeans',p:90,looks:2},{id:'sneaker',l:'Sneaker',p:110,looks:2,happy:2},
   {id:'hoodie',l:'Hoodie',p:60,happy:2,looks:1},{id:'mantel',l:'Wintermantel',p:220,looks:2,happy:1},{id:'sport',l:'Sportoutfit',p:80,health:1,looks:1},{id:'mass',lm:'Maßanzug',lw:'Abendkleid',p:1800,looks:6,happy:5}]},
  schmuck:{l:'Schmuckladen',sub:'Gold, Silber, Diamanten',min:14,cat:'schmuck',dep:.02,note:'Schmuck behält seinen Wert und lässt sich verschenken. Luxusuhren und Juwelen gibt es bei den Marken.',items:[
@@ -4692,7 +4698,7 @@ const ACT={
  baby(x){const p=P(x);if(chance(fertility(S.age,p))){S.preg={pid:p.id,due:S.age+1};p.rel=cl(p.rel+5);st('happy',6);if(S.job&&!S.job.part)S.queue.push({id:'elternzeit',ctx:{}});return ok2('Positiver Test! Wir bekommen ein Baby. Die Geburt ist im nächsten Jahr.')}return'Es hat dieses Jahr noch nicht geklappt.'},
  breakup(x){return endRel(P(x),P(x).role==='ehe'?'Ich habe die Scheidung eingereicht.':'Ich habe Schluss gemacht.')},
  do(x){if(ACTS.find(a=>a.id===x)?.c==='Sport')S.fitY=(S.fitY||0)+1;S.flags.intc=S.flags.intc||{};if(ACT_INT[x])S.flags.intc[ACT_INT[x]]=(S.flags.intc[ACT_INT[x]]||0)+1;const m=S.money,r=ACTS.find(a=>a.id===x).f(),d=S.money-m;if(d<0&&x!=='casino')S.money+=d*(cpi()-1);return r},
- shop(x){curShop=x||null;curListing=null;carBrand=null;carSel=null},
+ shop(x){curShop=x||null;if(x){curTab='own';SUBT.own='shop'}curListing=null;carBrand=null;carSel=null},
  cbrand(x){carBrand=x||null;carSel=null},
  csel(x){carSel=x||null},
  cuf(x){carUsedF=x},
@@ -4746,7 +4752,7 @@ const ACT={
  mmode(x){mkMode=x;mkCat='alle';curListing=null;curRent=null},
  rlst(x){curRent=x?+x:null},
  rentin(x){return rentIn(x)},
- findnew(){curTab='shop';curShop='makler';mkMode='miete';curRent=null;mkC=null;mkInit();document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-expanded',b.dataset.tab==='shop'))},
+ findnew(){curTab='own';SUBT.own='wohnen';curShop='makler';mkMode='miete';curRent=null;mkC=null;mkInit();document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-expanded',b.dataset.tab==='own'))},
  mkc(x){mkC=x;mkR=Object.keys(LANDS[x].r)[0];mkCity=LANDS[x].r[mkR][0];mkCat='alle'},
  mkr(x){mkR=x;mkCity=LANDS[mkC].r[x][0];mkCat='alle'},
  mkcity(x){mkCity=x;mkCat='alle'},
@@ -4779,34 +4785,143 @@ const ONCE=new Set(['bizInv','bizRV','tz','taxret','htreat','hscreen','crime','p
 /* ---------- Sheet ---------- */
 const sheet=$('#sheet'),shBody=$('#shBody');
 let shT=0,swapNext=false;
-function openSheet(t){if(!S.alive||S.queue.length)return showQueue();clearTimeout(shT);sheet.classList.remove('out');curTab=t;curShop=null;actSub=null;finSub=null;bSel=null;swapNext=true;drawSheet();sheet.hidden=false;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-expanded',b.dataset.tab===t));setTimeout(()=>{const h=$('#shTitle');if(h)h.focus({preventScroll:true})},30)}
+function openSheet(t){if(t==='shop')t='own';if(!S.alive||S.queue.length)return showQueue();clearTimeout(shT);sheet.classList.remove('out');curTab=t;curShop=null;actSub=null;finSub=null;bSel=null;swapNext=true;drawSheet();sheet.hidden=false;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-expanded',b.dataset.tab===t));setTimeout(()=>{const h=$('#shTitle');if(h)h.focus({preventScroll:true})},30)}
 function closeSheet(){const was=curTab;if(!sheet.hidden&&fxOn()){if(!sheet.classList.contains('out')){sheet.classList.add('out');clearTimeout(shT);shT=setTimeout(()=>{sheet.hidden=true;sheet.classList.remove('out')},210)}}else sheet.hidden=true;curTab=null;curShop=null;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-expanded','false'));if(was&&modal.hidden){const tb=document.querySelector(`.tab[data-tab="${was}"]`);if(tb)tb.focus({preventScroll:true})}}
+/* ---------- Übersicht 2.0: Register und Unterregister ---------- */
 const SECT={
- work:[['job','Job',/^$/],['firma','Firma',/^Eigene Firma/],['karriere','Karriere',/^Karriere/],['bildung','Bildung',/^(Bildung|Abschlüsse)/],['stellen','Stellen',/^Stellenangebote/]],
- people:[['ueb','Überblick',/^(Kontakte|Vorfahren|Mein|Interessen)/],['fam','Partner & Familie',/^(Gemeinsam mit der Familie|Partner|Ehe|Familie|Nachfolge|Kinder|Ex|Haustier|Verstorben|Eltern|Geschwister)/],['freunde','Freunde',/^(Gemeinsam mit Freunden|Freunde|Bekannte|Kollegen)/]],
- act:[['ges','Gesundheit',/^(Gesundheit|Diagnosen|Vorsorge|Arztbesuche|Alkohol|Pflege)/],['sport','Sport',/^Sport/],['kultur','Ausgehen',/^Ausgehen/],['lernen','Lernen',/^Lernen/],['ruhe','Entspannung',/^Entspannung/],['kick','Nervenkitzel',/^Nervenkitzel/],['risiko','Glück & Risiko',/^(Glücksspiel|Illegales)/]],
- shop:[['alltag','Alltag',/^Alltag/],['mode','Mode',/^Luxusmode/],['uhren','Uhren & Juwelen',/^Uhren/]],
- own:[['wohnen','Wohnen',/^Wohnen/],['ausbau','Ausbau',/^Zuhause ausbauen/],['besitz','Besitz',/^(Mein Besitz|Kleidung & Schmuck)/],['kleider','Kleiderschrank',/^Kleiderschrank/],['immo','Immobilien',/^Immobilien/],['boote','Boote',/^Boote/]],
- biz:[['ueb','Übersicht',/^Übersicht/],['mkt','Markt',/^Markt/],['str','Struktur',/^Struktur/],['pers','Personal',/^Personal/],['ek','Einkauf',/^Einkauf/],['vt','Vertrieb',/^Vertrieb/],['betr','Betrieb',/^Betrieb/],['buch','Finanzen',/^Finanzen/],['fin','Kapital',/^Kapital/]],
- fin:[['ueb','Überblick',/^(Vermögensverlauf|Kredite)/],['budget','Budget',/^(Laufendes Budget|Einnahmen pro|Ausgaben pro|Einmalige|Budget)/],['ein','Einnahmen',/^(Arbeitszeit|Nebeneinkünfte|Steuererklärung|Gehaltsabrechnung|Rentenbescheid)/],['aus','Ausgaben',/^(Lebensstil|Verträge|Kinder-Budget)/],['anlage','Anlegen',/^(Geldanlage|Sparplan|Börse|Vermögensverwaltung)/],['konto','Kontoauszug',/^Kontoauszug/]]};
-const HEADALL={shop:1,biz:1};const SUBT={};
-const tagBal=c=>['div','details','ul','section'].every(t=>(c.match(new RegExp('<'+t+'[\\s>]','g'))||[]).length===(c.match(new RegExp('</'+t+'>','g'))||[]).length);
+ work:[['job','Job',/^Karriere/],['bildung','Bildung',/^(Bildung|Abschlüsse)/],['stellen','Stellen',/^Stellenangebote/],['firma','Gründen',/^Eigene Firma/]],
+ people:[['fam','Familie',/^(Gemeinsam mit der Familie|Kinder|Eltern|Familie|Haustiere|Nachwuchs|Vorfahren)/],['liebe','Liebe',/^(Partner|Ehe)/],['freunde','Freunde',/^(Gemeinsam mit Freunden|Freunde|Neue Leute)/],['nach','Nachfolge',/^Nachfolge/]],
+ act:[['ges','Gesundheit',/^(Gesundheit|Diagnosen|Vorsorge|Arztbesuche|Alkohol|Pflege)/],
+  ['akt','Aktivitäten',/^(Sport|Ausgehen|Lernen|Entspannung|Nervenkitzel)/,[['sport','Sport',/^Sport/],['kultur','Kultur',/^Ausgehen/],['lernen','Lernen',/^Lernen/],['ruhe','Ruhe',/^Entspannung/],['kick','Action',/^Nervenkitzel/]]],
+  ['risiko','Glück & Risiko',/^(Glücksspiel|Illegales)/]],
+ own:[['wohnen','Wohnen',/^(Wohnen|Zuhause ausbauen)/],['shop','Einkaufen',/^(Alltag|Luxusmode|Uhren)/],['besitz','Sachen',/^(Mein Besitz|Boote|Kleiderschrank|Kleidung & Schmuck)/],['immo','Immobilien',/^Immobilien/]],
+ biz:[['ueb','Übersicht',/^Übersicht/],
+  ['betr','Betrieb',/^(Betrieb|Einkauf|Vertrieb)/,[['betr','Standorte',/^Betrieb/],['ek','Einkauf',/^Einkauf/],['vt','Vertrieb',/^Vertrieb/]]],
+  ['team','Team',/^(Personal|Struktur)/,[['pers','Personal',/^Personal/],['str','Struktur',/^Struktur/]]],
+  ['mkt','Markt',/^Markt/],
+  ['buch','Finanzen',/^(Finanzen|Kapital)/,[['buch','Ergebnis',/^Finanzen/],['fin','Kapital',/^Kapital/]]]],
+ fin:[['ueb','Vermögen',/^Vermögensverlauf/],
+  ['budget','Budget',/^(Laufendes Budget|Einnahmen pro|Ausgaben pro|Einmalige|Budget|Arbeitszeit|Nebeneinkünfte|Steuererklärung|Gehaltsabrechnung|Rentenbescheid|Lebensstil|Verträge|Kinder-Budget)/,[['jahr','Übersicht',/^(Laufendes Budget|Einnahmen pro|Ausgaben pro|Einmalige|Budget)/],['ein','Einnahmen',/^(Arbeitszeit|Nebeneinkünfte|Steuererklärung|Gehaltsabrechnung|Rentenbescheid)/],['aus','Ausgaben',/^(Lebensstil|Verträge|Kinder-Budget)/]]],
+  ['anlage','Anlegen',/^(Geldanlage|Sparplan|Börse|Vermögensverwaltung)/],['kred','Kredite',/^Kredite/],['konto','Konto',/^Kontoauszug/]]};
+const HEADALL={biz:1};const SUBT={};
+const tagBal=c=>['div','details','ul','section','nav'].every(t=>(c.match(new RegExp('<'+t+'[\\s>]','g'))||[]).length===(c.match(new RegExp('</'+t+'>','g'))||[]).length);
+const secTxt=c=>c.replace(/^<h3[^>]*>/,'').replace(/<[^>]+>/g,'').trim();
+const secHas=x=>!!x&&x.replace(/<[^>]+>|\s/g,'').length>0;
+// Jeder Abschnitt (h3) landet in genau einer Gruppe: per data-s, sonst per Überschrift, sonst bei der vorherigen Gruppe
+function secAssign(G,parts){const box={};G.forEach(g=>box[g[0]]='');let last=null;
+ for(const c of parts){const m=c.match(/^<h3[^>]*\bdata-s="([^"]+)"/),t=secTxt(c);
+  const g=(m&&G.find(x=>x[0]===m[1]))||G.find(x=>x[2].source!=='^$'&&x[2].test(t));
+  const k=g?g[0]:(last||G[0][0]);box[k]+=c;last=k}
+ return box}
+// Die erste Überschrift fällt weg, wenn sie das Register nur wiederholt
+function secStrip(x,lab){const m=x.match(/^<h3[^>]*>([^]*?)<\/h3>/);if(!m)return x;const n=(x.match(/<h3[\s>]/g)||[]).length,t=m[1].replace(/<[^>]+>/g,'').trim();
+ return n===1||t===lab||t.startsWith(lab+' ')?x.slice(m[0].length):x}
+const workLbl=()=>S.age<6&&!S.job?'Kita':S.school?'Schule':S.track&&!S.track.side?({aus:'Ausbildung',abi:'Schule'}[S.track.type]||'Studium'):S.retired&&!S.job?'Ruhestand':'Karriere';
 function sectionize(tab,h){const G=SECT[tab];if(!G)return h;const parts=h.split(/(?=<h3[\s>])/);if(!parts.every(tagBal))return h;
- let head=parts[0].startsWith('<h3')?'':parts.shift();const box={};G.forEach(([k])=>box[k]='');
- for(const c of parts){const t=c.replace(/^<h3[^>]*>/,'').replace(/<[^>]+>/g,'').trim();const g=G.find(([k,l,r])=>r.source!=='^$'&&r.test(t));box[g?g[0]:G[G.length-1][0]]+=c}
+ const head=parts[0].startsWith('<h3')?'':parts.shift();const box=secAssign(G,parts);
  const always=HEADALL[tab]?head:'';if(!HEADALL[tab])box[G[0][0]]=head+box[G[0][0]];
- const has=G.filter(([k])=>box[k].replace(/<[^>]+>|\s/g,'').length);if(has.length<2)return h;
- let cur=SUBT[tab];if(!has.some(([k])=>k===cur))cur=tab==='work'&&!S.job&&!S.school&&!(S.track&&!S.track.side)&&box.stellen?'stellen':has[0][0];
- const lab=(k,l)=>tab==='work'&&k==='job'?(S.school?'Schule':S.track&&!S.track.side?(TRK[S.track.type]||'Studium'):S.retired?'Ruhestand':S.job?'Job':'Übersicht'):l;
- return always+`<nav class="subnav" aria-label="Abschnitte">${has.map(([k,l])=>`<button type="button" data-a="sub" data-x="${tab}|${k}" class="${k===cur?'on':''}" aria-pressed="${k===cur}">${lab(k,l)}</button>`).join('')}</nav>`+box[cur].replace(/^<h3[^>]*>[^]*?<\/h3>/,'')}
-const isMain=t=>t==='act'?!actSub:t==='shop'?!curShop:t==='fin'?!finSub:true;
-function drawSheet(){let[t,h]=PANELS[curTab]();if(isMain(curTab)&&!S.jail)h=sectionize(curTab,h);setTimeout(()=>{const nv=shBody.querySelector('.subnav'),on=nv&&nv.querySelector('.on');if(on&&on.offsetLeft+on.offsetWidth>nv.clientWidth-30)nv.scrollLeft=on.offsetLeft-40},0);$('#shTitle').textContent=t;const sc=shBody.scrollTop;shBody.innerHTML=h;shBody.scrollTop=sc;if(swapNext)replay(shBody,'swap');else shBody.classList.remove('swap');swapNext=false}
+ const has=G.filter(([k])=>secHas(box[k]));if(has.length<2)return h;
+ let cur=SUBT[tab];if(!has.some(([k])=>k===cur))cur=tab==='work'&&!S.job&&!S.school&&!(S.track&&!S.track.side)&&secHas(box.stellen)?'stellen':has[0][0];
+ const lab=(k,l)=>tab==='work'&&k==='job'?(S.school?'Schule':S.track&&!S.track.side?(TRK[S.track.type]||'Studium'):S.retired&&!S.job?'Ruhestand':S.job?'Job':'Übersicht'):l;
+ const g=G.find(x=>x[0]===cur);let body=box[cur];
+ if(g[3]){const P=body.split(/(?=<h3[\s>])/),pre=P[0].startsWith('<h3')?'':P.shift(),ib=secAssign(g[3],P),ih=g[3].filter(([k])=>secHas(ib[k]));
+  if(ih.length>1){const key=tab+'.'+cur;let ic=SUBT[key];if(!ih.some(([k])=>k===ic))ic=ih[0][0];
+   body=pre+`<nav class="subnav2" aria-label="${g[1]}" style="grid-template-columns:repeat(${ih.length},minmax(0,1fr))">${ih.map(([k,l])=>`<button type="button" data-a="sub" data-x="${key}|${k}" class="${k===ic?'on':''}" aria-pressed="${k===ic}">${l}</button>`).join('')}</nav>`+secStrip(ib[ic],g[3].find(x=>x[0]===ic)[1])}
+  else body=secStrip(body,g[1])}
+ else body=secStrip(body,lab(cur,g[1]));
+ return always+`<nav class="subnav" aria-label="Abschnitte">${has.map(([k,l])=>`<button type="button" data-a="sub" data-x="${tab}|${k}" class="${k===cur?'on':''}" aria-pressed="${k===cur}">${lab(k,l)}</button>`).join('')}</nav>`+body}
+// Sprung an eine bestimmte Stelle: "tab|register|unterregister" oder "biz@firmen-id"
+function goTo(x){if(!x)return;if(x.startsWith('biz@')){const id=x.slice(4);if(bzFind(id))bzUse(id);bzAllOn=false;bizF=null;SUBT.biz='ueb';openSheet('biz');return}
+ const[t,k,i]=x.split('|');if(!PANELS[t])return;if(k)SUBT[t]=k;if(k&&i)SUBT[t+'.'+k]=i;openSheet(t)}
+
+/* ---------- Vermögensbilanz ---------- */
+function vmBilanz(){const im=S.assets.filter(a=>a.immo),ot=S.assets.filter(a=>!a.immo);
+ const R=[['Girokonto',S.money],['ETF-Depot',S.depot||0],['Aktien & Krypto',S.port?portVal():0],['Vermögensverwaltung',S.vv?S.vv.val:0],['Immobilien',im.reduce((s,a)=>s+a.val,0)],['Fahrzeuge, Boote & Wertsachen',ot.reduce((s,a)=>s+a.val,0)],[S.hold?'Firmen & Holding':'Firmen',bizWorth()+(S.hold?S.hold.cash:0)],['Kredite & Hypotheken',-S.assets.reduce((s,a)=>s+debtOf(a),0)],['Studienkredit',-(S.stud||0)]].filter(r=>Math.round(r[1]));
+ if(R.length<2)return'';
+ return`<div class="sublbl">Woraus dein Vermögen besteht</div><div class="fin vmb">${R.map(([l,v])=>`<div><span>${l}</span><b class="${v<0?'minus':''}">${eur(v)}</b></div>`).join('')}</div>`}
+
+/* ---------- Läden als Register unter Besitz ---------- */
+function shopGrid(){const G=[['alltag','Alltag & Fahrzeuge'],['mode','Luxusmode'],['uhren','Uhren & Juwelen']];
+ return G.map(([g,l],i)=>`<h3 data-s="shop">${l}</h3>${i?'':`<p class="empty">Kontostand: <b>${eur(S.money)}</b></p>`}<div class="shops">`+Object.entries(SHOPS).filter(([k,x])=>(x.g||'alltag')===g).map(([k,x])=>`<button class="shop${x.brand?' lux':''}" type="button" data-a="shop" data-x="${k}" ${S.age<x.min?'disabled':''}><b>${x.l}</b><span>${S.age<x.min?'ab '+x.min+' Jahren':x.sub}</span></button>`).join('')+'</div>').join('')}
+
+/* ---------- Menschen ---------- */
+function peoplePanel(){
+ let h='';const si=socialInfo(),pt=partner();
+ h+=`<div class="soc"><div class="soc-k">${[['Beziehung',si.pt?(si.pt.role==='ehe'?'verheiratet':si.pt.engaged?'verlobt':'in einer Beziehung'):'Single'],['Enge Freunde',si.close],['Kinder',si.kids]].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div><p>${si.notes.join(' · ')||'Noch keine Wirkung. Freunde und Familie machen glücklich.'}</p></div>`;
+ const sec=(t,arr,s)=>arr.length?`<h3 data-s="${s}">${t}</h3>`+arr.map(personCard).join(''):'';
+ const ds=(x,s)=>x.replace(/^<h3>/,`<h3 data-s="${s}">`);
+ const vis=S.people.filter(p=>!p.gone);
+ // Familie
+ h+=ds(groupBox('fam'),'fam');
+ h+=sec('Kinder',vis.filter(p=>p.role==='kind').sort((a,b)=>b.alive-a.alive||b.age-a.age),'fam');
+ h+=sec('Eltern & Geschwister',vis.filter(p=>['mutter','vater','geschw'].includes(p.role)).sort((a,b)=>b.alive-a.alive),'fam');
+ h+=sec('Haustiere',vis.filter(p=>p.role==='haustier'),'fam');
+ let nw='';if(S.preg)nw+=`<p class="empty">Ein Baby ist unterwegs! Geburt mit ${S.preg.due} Jahren.</p>`;
+ if(S.age>=25&&S.age<=62){if(S.adopt){const A=ADOPT[S.adopt.t];nw+=`<div class="info"><b>Antrag beim Jugendamt: ${A.l}</b><span>${S.adopt.t==='pflege'?'Das Jugendamt sucht ein passendes Kind.':`Die Wartezeit läuft. Ein Vorschlag kommt etwa mit ${S.adopt.at} Jahren.`}</span></div>`+btn('adoptCancel','Antrag zurückziehen','','')}else if(S.adoptNo&&S.age<S.adoptNo)nw+=btn('adoptStart','Adoption oder Pflegekind',`neuer Antrag ab ${S.adoptNo} Jahren`,'',true);else nw+=btn('adoptStart','Adoption oder Pflegekind','Antrag beim Jugendamt','')}
+ if(nw)h+=`<h3 data-s="fam">Nachwuchs</h3>`+nw;
+ if(S.ancestors.length)h+='<h3 data-s="fam">Vorfahren</h3>'+S.ancestors.map(a=>info(a.name,`${a.from} – ${a.to}`)).join('');
+ // Liebe
+ h+=sec('Partner',vis.filter(p=>p.alive&&(p.role==='partner'||p.role==='ehe')),'liebe');
+ if(S.age>=16&&!pt)h+=`<h3 data-s="liebe">Partnersuche</h3><div class="seg-l">Ich interessiere mich für</div><div class="seg">${[['frauen','Frauen'],['maenner','Männer'],['egal','Alle']].map(([v,l])=>`<button type="button" data-a="pref" data-x="${v}" class="${S.pref===v?'on':''}">${l}</button>`).join('')}</div>`+dagePanel()+btn('meet','Jemanden kennenlernen','Date')+(S.age>=18?btn('dapp','Dating-App','3 Profile · '+eur(px(15)),'',S.money<px(15)):'');
+ // Freunde
+ h+=ds(groupBox('frd'),'freunde');
+ h+=sec('Freunde',vis.filter(p=>p.role==='freund').sort((a,b)=>b.alive-a.alive||(b.bff?1:0)-(a.bff?1:0)||b.rel-a.rel),'freunde');
+ const mo=meetOpts();
+ if(mo.length||S.age>=10){h+=`<h3 data-s="freunde">Neue Leute kennenlernen</h3>`;
+  if(mo.length)h+=`<div class="shops">${mo.map(k=>`<button class="shop" type="button" data-a="meetp" data-x="${k}" ${S.used['meetp'+k]?'disabled':''}><b>${MEET[k][0]}</b><span>${S.used['meetp'+k]?'dieses Jahr schon':'neue Freunde finden'+(MEET[k][1]?' · '+eur(px(MEET[k][1])):'')}</span></button>`).join('')}</div>`;
+  if(S.age>=10){const mi=S.myInts||[];h+=`<div class="seg-l">Meine Interessen (bis zu 3) · gemeinsame Interessen machen Freundschaften stabiler</div><div class="chips">${INTS.map(i=>`<button type="button" data-a="myint" data-x="${i}" class="${mi.includes(i)?'on':''}">${i}</button>`).join('')}</div>`}}
+ // Nachfolge
+ h+=willPanel(1);
+ return['Menschen',h];
+}
+
+/* ---------- Lagebericht ---------- */
+function lageMon(){try{const bg=budget(),i=bg.inc.reduce((s,x)=>s+x[1],0),e=bg.exp.reduce((s,x)=>s+x[1],0),sp=bg.exp.filter(x=>/^(Sparplan|Altersvorsorge)/.test(x[0])).reduce((s,x)=>s+x[1],0);return{i,e,n:i-e,sp}}catch(err){return{i:0,e:0,n:0,sp:0}}}
+function lageHints(){const H=[],add=(t,k,go)=>H.push({t,k,go});if(!S.alive)return H;const a=S.age;
+ if(S.jail)add(`Noch ${mtxt(S.jail.m)} in Haft.`,'bad','work');
+ if(S.insolv)add(`Privatinsolvenz bis Alter ${S.insolv.until}. Einkommen über dem Pfändungsfreibetrag geht an die Gläubiger.`,'bad','fin|ueb');
+ else{if(S.money<0&&a>=18){const lim=dispoLimit(),ov=-S.money>lim;add(ov?`Das Konto liegt ${eur(-S.money-lim)} über dem Dispo-Limit. Am Jahresende kündigt die Bank.`:`Konto im Minus (${eur(S.money)}). Der Dispo kostet 12 % Zinsen.`,ov?'bad':'warn','fin|ueb')}
+  if(a>=18){const m=lageMon();if(m.n+m.sp<0)add(`Du gibst im Jahr ${eur(-(m.n+m.sp))} mehr aus, als reinkommt.`,'warn','fin|budget|aus')}
+  if(schufa())add(`Schufa-Eintrag bis Alter ${S.flags.schufa}: keine Kredite, Vermieter lehnen ab.`,'info','fin|ueb')}
+ for(const f of bzAll()){try{const r=bizCalc(f),x=bzAlerts(f,r).find(z=>z[1]==='bad');if(x)add(`${bzShort(f.n)}: ${x[0]}`,'bad','biz@'+f.id);else if(f.y&&f.y.age===S.age&&f.y.ebt<0)add(`${bzShort(f.n)} hat im letzten Jahr ${fmtM(-f.y.ebt)} Verlust gemacht.`,'warn','biz@'+f.id)}catch(err){}}
+ if(S.stats.health<30)add(`Deine Gesundheit liegt bei ${S.stats.health} %.`,'bad','act|ges');
+ {const u=hS().filter(d=>!d.gone&&d.det&&!d.tr);if(u.length)add(u.length===1?`${illName(u[0])}: noch unbehandelt.`:`${u.length} Diagnosen sind noch unbehandelt.`,'bad','act|ges')}
+ if(S.stats.happy<25)add('Du bist unglücklich. Zeit mit Familie, Freunden und Hobbys hilft.','warn','act|akt');
+ const pt=partner();if(pt&&pt.rel<30)add(`Die Beziehung mit ${pt.first} steckt in der Krise.`,'warn','people|liebe');
+ if(a>=16){const si=socialInfo();if(!si.close&&!(pt&&pt.rel>=40))add('Du bist einsam: keine engen Freunde und keine glückliche Beziehung.','warn','people|freunde')}
+ if(a>=18&&a<67&&!S.job&&!S.school&&!S.track&&!S.retired&&!S.jail&&!bzAll().length)add('Du hast gerade keine Arbeit.',S.money>px(50000)?'info':'warn','work|stellen');
+ if(a>=18){const due=Object.entries(SCREEN).filter(([k,sc])=>sc.ok()&&!screenDue(k));if(due.length)add(due.length===1?`Vorsorge fällig: ${due[0][1].l}.`:`${due.length} Vorsorge-Untersuchungen sind fällig.`,'info','act|ges')}
+ if(a>=60&&!S.will&&(bzAll().length||S.hold||netWorth()>250000*cpi()))add('Du hast noch kein Testament. Ohne Testament gilt die gesetzliche Erbfolge.','info','people|nach');
+ const o={bad:0,warn:1,info:2};return H.sort((x,y)=>o[x.k]-o[y.k])}
+function lagePanel(){const a=S.age,m=lageMon(),w=netWorth(),H=lageHints(),pt=partner(),si=socialInfo(),all=bzAll(),dx=hS().filter(d=>!d.gone&&d.det);
+ const T=(go,l,v,s,cls)=>`<button type="button" class="lg-t${cls?' '+cls:''}" data-a="goto" data-x="${go}"><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</button>`;
+ let h='<p class="empty">Alles Wichtige auf einen Blick. Tippe auf einen Punkt, um direkt dorthin zu springen.</p>';
+ h+=`<div class="sublbl">Hinweise</div>`+(H.length?H.map(x=>`<button type="button" class="lg-h ${x.k}" data-a="goto" data-x="${x.go}"><span>${x.t}</span><i aria-hidden="true">›</i></button>`).join(''):'<p class="alert ok">Gerade gibt es nichts Dringendes.</p>');
+ h+=`<div class="sublbl">Auf einen Blick</div><div class="lg-g">`;
+ h+=T('fin|ueb','Vermögen',fmtM(w),`Konto ${fmtM(S.money)}`,w<0?'neg':'');
+ h+=T('fin|budget|jahr','Pro Monat',(m.n>0?'+':'')+eur(m.n/12),m.i||m.e?`rein ${eur(m.i/12)} · raus ${eur(m.e/12)}`:'',m.n<0?'neg':m.n>0?'pos':'');
+ h+=T(S.jail?'work':all.length&&!S.job&&!S.school&&!S.track?'biz':'work',workLbl(),status().replace(/ · noch .*/,''),S.jail?`noch ${mtxt(S.jail.m)}`:S.job?`${eur(S.job.sal)} brutto im Jahr`:S.retired?`${eur(S.pension)} Rente im Jahr`:S.track?trkName(S.track):'');
+ if(all.length){const y=all.filter(f=>f.y&&f.y.age===S.age).reduce((s,f)=>s+f.y.ebt,0);h+=T('biz','Firmen',`${all.length} ${all.length>1?'Firmen':'Firma'}`,`Gewinn Vorjahr ${fmtM(y)}`,y<0?'neg':'')}
+ h+=T('act|ges','Gesundheit',`${S.stats.health} %`,dx.length?`${dx.length} ${dx.length>1?'Diagnosen':'Diagnose'}`:'keine Diagnosen',S.stats.health<30?'neg':'');
+ h+=T('people|liebe','Beziehung',pt?pt.first:'Single',pt?`${pt.role==='ehe'?'verheiratet':pt.engaged?'verlobt':'zusammen'} · ${relLabel(pt)}`:'');
+ h+=T('people|fam','Familie & Freunde',`${si.close} ${si.close===1?'enger Freund':'enge Freunde'}`,`${si.kids} ${si.kids===1?'Kind':'Kinder'}`);
+ h+=T('own|wohnen','Wohnen',HOME[housing()]||'–',housing()==='mietobj'&&S.rental?`${eur(S.rental.kalt+S.rental.nk)} warm im Monat`:'');
+ h+='</div>';
+ return['Lagebericht',h]}
+function lageBar(){const el=$('#lage');if(!el)return;if(!S.alive){el.hidden=true;return}el.hidden=false;
+ let w=0,m={n:0},H=[];try{w=netWorth();m=lageMon();H=lageHints()}catch(err){}
+ const n=H.filter(x=>x.k!=='info').length,bad=H.some(x=>x.k==='bad'),k=[Math.round(w),Math.round(m.n/12),n,bad].join('|');if(el._k===k)return;el._k=k;
+ el.innerHTML=`<span class="lg-c"><span>Vermögen</span><b class="${w<0?'minus':''}">${fmtM(w)}</b></span><span class="lg-c"><span>Pro Monat</span><b class="${m.n<0?'minus':m.n>0?'plus':''}">${m.n>0?'+':''}${eur(m.n/12)}</b></span><span class="lg-c lg-n ${n?(bad?'bad':'warn'):'ok'}"><span>Hinweise</span><b>${n?n+' offen':'alles ok'}</b></span><i class="lg-go" aria-hidden="true">›</i>`;
+ el.setAttribute('aria-label',`Lagebericht öffnen: Vermögen ${fmtM(w)}, ${n?n+' offene Hinweise':'keine offenen Hinweise'}`)}
+const isMain=t=>t==='act'?!actSub:t==='shop'||t==='own'?!curShop:t==='fin'?!finSub:true;
+function drawSheet(){let[t,h]=PANELS[curTab]();if(isMain(curTab)&&!S.jail)h=sectionize(curTab,h);setTimeout(()=>{const nv=shBody.querySelector('.subnav'),on=nv&&nv.querySelector('.on');if(nv)nv.classList.toggle('ovf',nv.scrollWidth>nv.clientWidth+2);if(on&&on.offsetLeft+on.offsetWidth>nv.clientWidth-30)nv.scrollLeft=on.offsetLeft-40},0);$('#shTitle').textContent=t;const sc=shBody.scrollTop;shBody.innerHTML=h;shBody.scrollTop=sc;if(swapNext)replay(shBody,'swap');else shBody.classList.remove('swap');swapNext=false}
 
 shBody.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.pc')&&e.target.open){openP=+e.target.dataset.id;shBody.querySelectorAll('details.pc[open]').forEach(d=>{if(d!==e.target)d.open=false})}},true);
 shBody.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b||b.disabled||b.tagName==='SELECT'||b.tagName==='OPTION')return;
  const a=b.dataset.a;let x=b.dataset.x;
  if(a==='amtFill'){const el=document.getElementById(b.dataset.in);if(el)el.value=fmtIn(x);return}
+ if(a==='goto'){goTo(x);return}
  if(b.dataset.in){const el=document.getElementById(b.dataset.in),v=parseAmt(el?el.value:'');if(!(v>0)&&!(a==='vvRes'&&v===0)){toast('Bitte einen Betrag eingeben, zum Beispiel 2.500');if(el)el.focus();return}x=x!=null?x+'|'+v:String(v)}
  const CONF={quit:'Wirklich kündigen? Nochmal tippen',vvEnd:'Wirklich kündigen? Nochmal tippen',vvPort:'Wirklich alles verkaufen? Nochmal tippen',drop:'Wirklich abbrechen? Nochmal tippen',divest:'Wirklich alles verkaufen? Nochmal tippen',sell:'Wirklich verkaufen? Nochmal tippen',isell:'Wirklich verkaufen? Nochmal tippen',bizFound:'Wirklich gründen? Nochmal tippen',bizSell:'Wirklich verkaufen? Nochmal tippen',bizClose:'Wirklich schließen? Nochmal tippen',bizReach:'Wirklich expandieren? Nochmal tippen',bizIPO:'Wirklich an die Börse? Nochmal tippen',bizAcq:'Wirklich übernehmen? Nochmal tippen',bizForm:'Wirklich umwandeln? Nochmal tippen',bizFire:'Wirklich entlassen? Nochmal tippen',bizOrg:'Wirklich umbauen? Nochmal tippen',bizShare:'Wirklich verkaufen? Nochmal tippen',bizBuy:'Wirklich kaufen? Nochmal tippen',adoptCancel:'Wirklich zurückziehen? Nochmal tippen',holdNew:'Wirklich gründen? Nochmal tippen',holdEnd:'Wirklich auflösen? Nochmal tippen',bizDepOff:'Wirklich auflösen? Nochmal tippen',breakup:'Wirklich trennen? Nochmal tippen',cut:'Wirklich abbrechen? Nochmal tippen',crime:null};
  if(CONF[a]&&!b.dataset.armed){b.dataset.armed='1';replay(b,'armed');b.classList.add('armed');const sp=b.querySelector('span');if(sp)sp.textContent=CONF[a];setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;drawSheet()}},4000);return}
@@ -4827,7 +4942,7 @@ $('#log').addEventListener('animationend',e=>{const n=e.animationName,t=e.target
 
 /* ---------- Render ---------- */
 const STATS=[['happy','Glück'],['health','Gesundheit'],['smarts','Klugheit'],['looks','Aussehen']];
-function status(){if(!S.alive)return'Verstorben';if(S.jail)return`${me('Häftling','Häftling')} · noch ${mtxt(S.jail.m)}`;if(S.flags.wanted)return'Auf der Flucht';if(S.care&&S.care.mode==='heim')return`Pflegeheim · Pflegegrad ${S.care.pg}`;if(S.job&&!S.job.part)return jt(S.job);if(S.biz&&bzAll().some(f=>f.full))return bzAll().length>1?`${me('Unternehmer','Unternehmerin')} · ${bzAll().length} Firmen`:`${me('Chef','Chefin')} · ${BIZ[S.biz.k].short}`;if(S.track&&!S.track.side)return S.track.type==='aus'?`Azubi · ${S.track.field}`:S.track.type==='dr'?`Doktorand${me('','in')} · ${S.track.field}`:`Student${me('','in')} · ${S.track.field}`;if(S.track&&!S.job)return TRK[S.track.type];if(S.school)return S.school.name+(S.job?' · Nebenjob':'');if(S.retired)return me('Rentner','Rentnerin');if(S.age<1)return'Baby';if(S.age<6)return'Kita';return'Arbeitssuchend'}
+function status(){if(!S.alive)return'Verstorben';if(S.jail)return`${me('Häftling','Häftling')} · noch ${mtxt(S.jail.m)}`;if(S.flags.wanted)return'Auf der Flucht';if(S.care&&S.care.mode==='heim')return`Pflegeheim · Pflegegrad ${S.care.pg}`;if(S.job&&!S.job.part)return jt(S.job);if(S.biz&&bzAll().some(f=>f.full))return bzAll().length>1?`${me('Unternehmer','Unternehmerin')} · ${bzAll().length} Firmen`:`${me('Chef','Chefin')} · ${BIZ[S.biz.k].short}`;if(S.track&&!S.track.side)return S.track.type==='aus'?`Azubi · ${S.track.field}`:S.track.type==='dr'?`Doktorand${me('','in')} · ${S.track.field}`:`Student${me('','in')} · ${S.track.field}`;if(S.track&&!S.job)return TRK[S.track.type];if(S.school)return S.school.name+(S.job?' · Nebenjob':'');if(S.retired)return me('Rentner','Rentnerin');if(S.age<1)return'Baby';if(S.age<6)return'Kita';if(bzAll().length||S.hold)return`${me('Gesellschafter','Gesellschafterin')} · ${bzAll().length>1?bzAll().length+' Firmen':S.biz?BIZ[S.biz.k].short:'Holding'}`;if(S.age>=18&&liquid()>=1e6*cpi())return me('Privatier','Privatière');return'Arbeitssuchend'}
 function mrz(){const t=s=>s.toUpperCase().replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').replace(/ß/g,'SS').replace(/[^A-Z]/g,'');return('JG<'+(LANDS[S.country||'DE'].mrz+'<<').slice(0,3)+'<'+t(S.last)+'<<'+t(S.first)+'<'+S.birthYear+(S.gender==='m'?'M':'F')+'<'.repeat(40)).slice(0,40)}
 const STAMPS=[[/^Ich gründe /,'Gegründet','good'],[/ ist insolvent\./,'Insolvent','bad'],[/^Ich verkaufe .* für /,'Verkauft','good'],[/melde Privatinsolvenz an/,'Insolvent','bad'],[/^Restschuldbefreiung/,'Schuldenfrei','good'],[/Dispo gekündigt/,'Gepfändet','bad'],[/Beförderung!|befördert/,'Befördert','good'],[/geheiratet|Ja-Wort|Hochzeit gefeiert/,'Verheiratet','good'],[/Freispruch/,'Freigesprochen','good'],[/Urteil:|verurteilt/,'Verurteilt','bad'],[/^Diagnose|Die Diagnose:/,'Diagnose','bad'],[/bestanden|Abschluss in der Tasche|habe mein .*(Abitur|Studium|Ausbildung|Master|Promotion)/,'Bestanden','good'],[/gekündigt|Kündigung/,'Gekündigt','bad'],[/Ich gehe in Rente/,'Ruhestand','good'],[/gestorben/,'Verstorben','bad'],[/Ich bin frei!|Vorzeitige Entlassung/,'Entlassen','good'],[/zur Welt gekommen|ist geboren|Baby/,'Nachwuchs','good'],[/Jackpot|Gewinn gesamt: [\d.]{7,}/,'Gewinn','good']];
 function stampOf(t,c){if(!c||c==='note')return null;for(const[r,l,k]of STAMPS)if(r.test(t))return[l,k];return null}
@@ -4851,7 +4966,7 @@ function render(){
   else{cancelAnimationFrame(m._cr);m._v=S.money;m.textContent=eur(S.money);m.className='money'+(S.money<0?' neg':'')}}
  $('#mrz').textContent=mrz();renderProg();
  {const bt=document.querySelector('.tab[data-tab=biz]');if(bt){bt.hidden=!S.biz;const nv=bt.parentNode;if(nv&&nv.classList)nv.classList.toggle('n7',!!S.biz)}}
- $('#workL').textContent=S.age<6&&!S.job?'Kita':S.school?'Schule':S.track&&!S.track.side?({aus:'Ausbildung',abi:'Schule'}[S.track.type]||'Studium'):'Beruf';
+ $('#workL').textContent=workLbl();lageBar();
  {const sk=STATS.map(([k])=>S.stats[k]).join('|'),stE=$('#stats');
   if(stE._k!==sk||!same){const pv=P0?P0.stats:fx?{happy:0,health:0,smarts:0,looks:0}:S.stats;
    stE.innerHTML=STATS.map(([k,l])=>{const v=S.stats[k],n=Math.round(v/10),o=pv[k]??v,on=Math.round(o/10),dv=v-o,col=`var(--${k})`;
@@ -4883,8 +4998,8 @@ function showHelp(first){
  const step=(n,t,d)=>`<li><b>${t}</b><span>${d}</span></li>`;
  openModal(`<div class="m-eye">${first?'Willkommen':'Hilfe'}</div><h2>So funktioniert Jahrgang</h2><ol class="howto">`+
   step(1,'Jahr abschließen','Der breite Knopf unten lässt ein Jahr vergehen. Dabei passieren Dinge, und manchmal musst du dich entscheiden.')+
-  step(2,'Sechs Reiter','Beruf, Soziales, Freizeit, Läden, Besitz und Finanzen: Hier entscheidest du, was du in diesem Jahr tust.')+
-  step(3,'Register oben','In jedem Reiter sortieren Register die Bereiche, zum Beispiel Sport oder Ausgehen in der Freizeit.')+
+  step(2,'Reiter unten','Karriere, Menschen, Leben, Besitz und Geld, später auch deine Firma: Hier entscheidest du, was du in diesem Jahr tust.')+
+  step(3,'Register oben','In jedem Reiter sortieren Register die Bereiche, zum Beispiel Gesundheit oder Aktivitäten unter Leben. Der Lagebericht oben zeigt, was gerade wichtig ist.')+
   step(4,'Einmal pro Jahr','Die meisten Aktionen gehen einmal pro Jahr. Ausgegraute Knöpfe sagen dir, was noch fehlt.')+
   step(5,'Deine Werte','Glück, Gesundheit, Klugheit und Aussehen siehst du unten. Sie beeinflussen fast alles im Leben.')+
   step(6,'Spielstand','Oben im Ausweis kannst du speichern, laden und ein neues Leben beginnen.')+
@@ -4907,9 +5022,9 @@ function exportText(){return JSON.stringify({game:'Jahrgang',v:1,at:Date.now(),S
 function parseImport(txt){txt=String(txt||'').trim();if(!txt)return null;
  let j=null;try{j=JSON.parse(txt)}catch(e){try{j=JSON.parse(decodeURIComponent(escape(atob(txt.replace(/^JG1:/,'').replace(/\s/g,'')))))}catch(e2){return null}}
  const d=j&&j.S?j.S:j;return validSave(d)?d:null}
-function copyText(t,ta){const fb=()=>{if(!ta)return false;ta.value=t;ta.focus();ta.select();try{return document.execCommand('copy')}catch(e){return false}};
+function copyText(t,ta){if(natPost('jgCopy',t))return Promise.resolve(true);const fb=()=>{if(!ta)return false;ta.value=t;ta.focus();ta.select();try{return document.execCommand('copy')}catch(e){return false}};
  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(()=>true,fb);return Promise.resolve(fb())}
-async function exportFile(){const txt=exportText(),name=`Jahrgang_${S.first}_${S.last}_${S.age}J.json`.replace(/[^\wÄÖÜäöüß.-]/g,'_');
+async function exportFile(){const txt=exportText(),name=`Jahrgang_${S.first}_${S.last}_${S.age}J.json`.replace(/[^\wÄÖÜäöüß.-]/g,'_');if(natPost('jgSave',{name,text:txt}))return'Wähle im Teilen-Menü „In Dateien sichern“, um den Spielstand aufzubewahren.';
  try{const f=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Jahrgang Spielstand'});return'Spielstand geteilt. Wähle „In Dateien sichern“, um ihn aufzubewahren.'}}catch(e){if(e&&e.name==='AbortError')return'Abgebrochen.'}
  try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return`Datei ${name} wird heruntergeladen.`}catch(e){return null}}
 function saveMenu(msg){
@@ -4917,7 +5032,7 @@ function saveMenu(msg){
  const slotRow=i=>{const d=readSlot(i);return`<div class="slot"><div><b>Platz ${i}</b><span>${d?saveSummary(d.S)+'<br>'+fmtAt(d.at):'leer'}</span></div><div class="slot-b"><button class="btn" type="button" data-sv="${i}">Speichern</button><button class="btn" type="button" data-ld="${i}" ${d?'':'disabled'}>Laden</button></div></div>`};
  openModal(`<div class="m-eye">Spielstand</div><h2>Sichern & Laden</h2>
  ${msg?`<p class="${msg[1]||''}">${msg[0]}</p>`:''}
- <p class="ed-n">Das Spiel speichert nach jedem Jahr automatisch in diesem Browser. Gelöschte Safari-Daten oder ein neues Handy löschen den Spielstand aber. Sichere ihn deshalb ab und zu als Datei.</p>
+ <p class="ed-n">${natHas('jgStore')?'Die App speichert automatisch und legt zusätzlich eine Sicherung in der Dateien-App ab (Auf meinem iPhone → Jahrgang). Für ein neues Handy exportiere den Spielstand trotzdem ab und zu als Datei.':'Das Spiel speichert nach jedem Jahr automatisch in diesem Browser. Gelöschte Safari-Daten oder ein neues Handy löschen den Spielstand aber. Sichere ihn deshalb ab und zu als Datei.'}</p>
  <div class="ed-sec">Aktuelles Leben</div><p class="ed-n"><b>${saveSummary(cur)}</b></p>
  <div class="ed-sec">Speicherplätze im Browser</div>${SLOTS.map(slotRow).join('')}
  <div class="ed-sec">Als Datei</div>
@@ -4950,10 +5065,15 @@ function importConfirm(d){
 }
 
 /* ---------- Speichern ---------- */
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const NAT=(window.webkit&&window.webkit.messageHandlers)||null,natHas=n=>{try{return!!(NAT&&NAT[n])}catch(e){return false}};
+function natPost(n,m){try{if(natHas(n)){NAT[n].postMessage(m);return true}}catch(e){}return false}
+let natT=0;function natStore(now){if(!natHas('jgStore'))return;clearTimeout(natT);const go=()=>{const d={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(KEY)===0)d[k]=localStorage.getItem(k)}}catch(e){return}natPost('jgStore',d)};if(now)go();else natT=setTimeout(go,800)}
+if(natHas('jgStore')){document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')natStore(1)});addEventListener('pagehide',()=>natStore(1))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}natStore()}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.stats&&d.people){if(d.track&&!d.track.total)d.track.total=d.track.left+1;(d.assets||[]).forEach(a=>{if(a.uid==null)a.uid=d.nextId++;if(a.id==='wohnung'){a.home=1;a.dep=a.dep??-.02;a.cat='haus'}if(a.id==='auto'||a.id==='sport'){a.up=a.up??2200;a.dep=a.dep??.1;a.cat='auto'}if(a.id==='rad'){a.dep=.1;a.cat='rad'}});return d}}catch(e){}return null}
 
 $('#money').onclick=()=>openSheet('fin');
+$('#lage').onclick=()=>curTab==='lage'?closeSheet():openSheet('lage');
 $('#ava').onclick=()=>{closeSheet();showProfile()};$('#name').onclick=$('#ava').onclick;
 $('#go').onclick=()=>{if(!S.alive)return showDeath();if(S.queue.length)return showQueue();replay($('#go'),'press');closeSheet();ageUp()};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>curTab===b.dataset.tab?closeSheet():openSheet(b.dataset.tab));
