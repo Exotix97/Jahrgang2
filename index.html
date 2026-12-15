@@ -720,6 +720,20 @@ details.opening[open]>:not(summary){animation:rise .3s cubic-bezier(.2,.8,.2,1) 
 .top100 .gap span{color:var(--muted)}
 .chips.dage{align-items:center}.chips.dage span{font-weight:600;padding:0 6px 0 2px;font-size:14px}
 .chips.dage button{min-width:40px;justify-content:center}
+/* Mehrfachkauf Immobilien */
+.mk-multi{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;border:1px dashed var(--line);background:none;border-radius:12px;font:inherit;font-weight:700;font-size:14px;color:var(--accent);cursor:pointer}
+.mk-multi.on{border-style:solid;background:var(--accent-soft)}
+.mk-multi i,.btn.lst .ck{flex:none;width:20px;height:20px;border:2px solid currentColor;border-radius:6px;position:relative}
+.mk-multi.on i::after,.btn.lst.on .ck::after{content:'';position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.btn.lst.pick{gap:12px}.btn.lst .ck{color:var(--muted)}.btn.lst.on{border-color:var(--accent);background:var(--accent-soft)}.btn.lst.on .ck{color:var(--accent)}
+.mk-cart{position:sticky;bottom:-22px;margin:6px -18px -22px;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.10);display:flex;flex-direction:column;gap:7px;z-index:2}
+.mk-cart-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.mk-cart-h b{font-family:var(--f-display);font-size:16px}.mk-cart-h span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mk-cart-l{margin:0;font-size:12.5px;color:var(--muted);line-height:1.35}.mk-cart-t{margin:0;font-size:13.5px;color:var(--muted)}
+.mk-cart-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mk-cart-b .btn:only-child{grid-column:1/-1}
+.mk-cart .seg button{padding:7px 4px;min-height:36px}.mk-cart .btn{margin:0}
+.mk-cart-h span{display:flex;gap:4px}.mk-cart .lk{border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--accent);padding:6px 8px;min-height:36px;cursor:pointer}
+.mk-cart-l{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mk-cart-l b{color:var(--ink)}
+.btn.lst .ck+span{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}.btn.lst.pick .meta{white-space:nowrap}
 /* Übersicht 2.0: Register, Unterregister, Lagebericht */
 .subnav2{display:grid;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px;margin:2px 0 12px}
 .subnav2 button{border:0;background:none;border-radius:7px;padding:7px 4px;min-height:38px;font-family:var(--f-display);font-weight:700;font-size:13.5px;letter-spacing:.02em;color:var(--muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2057,7 +2071,7 @@ const FCOL=['var(--smarts)','var(--happy)','var(--bad)','var(--looks)','var(--he
 function groupFin(arr,cats){const g=cats.map(([n])=>({n,rows:[],sum:0}));const other={n:'Sonstiges',rows:[],sum:0};
  arr.forEach(([l,v])=>{const i=cats.findIndex(([,re])=>re.test(l));const t=i<0?other:g[i];t.rows.push([l,v]);t.sum+=v});return[...g,other].filter(x=>x.rows.length).map(x=>(x.rows.sort((p,q)=>q[1]-p[1]),x)).sort((p,q)=>q.sum-p.sum)}
 
-const LCAT={holdNew:'Firma',holdOut:'Firma',holdEnd:'Firma',bizFound:'Firma',bizIn:'Firma',bizOut:'Firma',bizSell:'Firma',bizClose:'Firma',bizInv:'Firma',bizShare:'Firma',bizForm:'Firma',hupg:'Wohnen',gdo:'Freizeit',taxret:'Steuern',htreat:'Gesundheit',hscreen:'Gesundheit',crime:'Kriminalität',cfb:'Bildung',cboss:'Beruf',cnet:'Beruf',boatbuy:'Einkäufe',boatdo:'Freizeit',cbuy:'Einkäufe',lplay:'Glücksspiel',bbuy:'Geldanlage',bsell:'Geldanlage',do:'Freizeit',buy:'Einkäufe',gift:'Geschenke',jewel:'Geschenke',edu:'Bildung',immobuy:'Immobilien',isell:'Immobilien',rentin:'Wohnen',move:'Wohnen',invest:'Geldanlage',divest:'Geldanlage',sell:'Verkäufe',ask:'Familie',propose:'Familie',adopt:'Haustiere',study:'Bildung',raise:'Beruf'};
+const LCAT={holdNew:'Firma',holdOut:'Firma',holdEnd:'Firma',bizFound:'Firma',bizIn:'Firma',bizOut:'Firma',bizSell:'Firma',bizClose:'Firma',bizInv:'Firma',bizShare:'Firma',bizForm:'Firma',hupg:'Wohnen',gdo:'Freizeit',taxret:'Steuern',htreat:'Gesundheit',hscreen:'Gesundheit',crime:'Kriminalität',cfb:'Bildung',cboss:'Beruf',cnet:'Beruf',boatbuy:'Einkäufe',boatdo:'Freizeit',cbuy:'Einkäufe',lplay:'Glücksspiel',bbuy:'Geldanlage',bsell:'Geldanlage',do:'Freizeit',buy:'Einkäufe',gift:'Geschenke',jewel:'Geschenke',edu:'Bildung',immobuy:'Immobilien',isell:'Immobilien',rentin:'Wohnen',mkBuyAll:'Immobilien',move:'Wohnen',invest:'Geldanlage',divest:'Geldanlage',sell:'Verkäufe',ask:'Familie',propose:'Familie',adopt:'Haustiere',study:'Bildung',raise:'Beruf'};
 function oneOff(){
  const L=(S.ledger||[]).filter(t=>t.c&&t.c!=='Laufend');
  const yrs=[S.age,S.age-1].map(ag=>{const out=L.filter(t=>t.age===ag&&t.v<0),inn=L.filter(t=>t.age===ag&&t.v>0);const g={};out.forEach(t=>{(g[t.c]=g[t.c]||[]).push(t)});return{ag,out,inn,g,sum:out.reduce((s,t)=>s-t.v,0),sumIn:inn.reduce((s,t)=>s+t.v,0)}});
@@ -2221,6 +2235,70 @@ let mkC=null,mkR=null,mkCity=null,mkCat='alle',mkSort='auf';
 function mkInit(){if(mkC)return;mkC=S.country||'DE';mkR=LANDS[mkC].r[S.region]?S.region:Object.keys(LANDS[mkC].r)[0];mkCity=LANDS[mkC].r[mkR].includes(S.city)?S.city:LANDS[mkC].r[mkR][0]}
 function findListing(id){for(const k in S.mkts||{}){const x=S.mkts[k].list.find(l=>l.id===+id);if(x)return x}return null}
 function immoName(x){const t=x.t;if(!x.m2&&x.plot)return`${t}, ${areaTxt(x.plot)}, ${x.city}`;if(!x.m2)return`${t} in ${x.city}`;return`${t}, ${x.m2.toLocaleString('de-DE')} m², ${x.city}`}
+/* ---------- Immobilien: Kauf ohne Unterbrechung und Mehrfachkauf ---------- */
+let mkMulti=false,mkUse='miete',mkPay='100';const mkPick=new Set();
+const mkUseOk=(x,u)=>u==='selbst'?!x.noLive:u==='miete'?x.rentY>0:true;
+const mkSeg=(a,opts,cur)=>`<div class="seg" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr))">${opts.map(([k,l])=>`<button type="button" data-a="${a}" data-x="${k}" class="${cur===k?'on':''}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
+function immoBuyCore(x,f,use,joy){
+ S.money-=f.cash;
+ const up=x.noLive?(x.cat==='land'?Math.round(x.price*.002):x.cat==='garagen'?180:Math.round(x.m2*12)):Math.round(x.m2*16);
+ const a={uid:S.nextId++,id:'immo',cat:'haus',l:immoName(x),val:x.price,immo:{hist:[{a:S.age,v:x.price}],t:x.t,city:x.city,region:x.region,m2:x.m2,plot:x.plot,rentY:x.rentY,use:x.rented?'miete':'leer',noLive:x.noLive,bought:S.age,cost:x.price,ever:!!x.rented,up,selfUp:Math.max(1500,Math.round(x.m2*38)),land:x.cat==='land'&&!x.m2}};
+ if(f.L>0){a.debt=f.L;a.rate=f.rate;a.left=f.n;a.i=IMMO_I}
+ if(x.rented){a.immo.lvl='m';a.immo.tenant=tenantOf(a.immo)}
+ S.assets.push(a);for(const kk in S.mkts)S.mkts[kk].list=S.mkts[kk].list.filter(l=>l.id!==x.id);mkPick.delete(x.id);
+ let note='';
+ if(!x.rented){if(use==='selbst'&&mkUseOk(x,'selbst')){immoUse(a.uid+'|selbst');note=' Ich ziehe selbst ein.'}
+  else if(use==='miete'&&mkUseOk(x,'miete')){immoUse(a.uid+'|miete|m');note=` ${a.immo.land?'Verpachtet':'Vermietet'} für ${eur(a.immo.rentY/12)} im Monat.`}
+  else note=' Sie steht vorerst leer.'}
+ if(joy)st('happy',x.price>1e6?14:x.price>2e5?10:5);
+ return{a,note}}
+function immoBuy(id,k,u){
+ const x=findListing(id);if(!x)return['Das Angebot ist nicht mehr verfügbar.','bad'];const f=loanCheck(x,+k/100);if(f.why)return[f.why,'bad'];
+ const{a,note}=immoBuyCore(x,f,u||(x.rentY>0?'miete':'leer'),true);curListing=null;
+ return ok2(`Gekauft: ${a.l} für ${eur(x.price)}${f.L?` (Kredit ${eur(f.L)}, ${eur(f.rate)} im Jahr)`:''}.${x.rented?' Die Mieter bleiben drin.':note}`);
+}
+// Paket aus mehreren Angeboten: eine gemeinsame Bankprüfung
+function mkPkg(P,ekq){let cash=0,L=0,rate=0,nk=0,price=0,rentIn=0;const n=Math.min(25,75-S.age);
+ for(const x of P){const bc=buyCosts(x),l=x.price-Math.round(x.price*ekq);cash+=Math.round(x.price*ekq)+bc.sum;L+=l;nk+=bc.sum;price+=x.price;if(l>0&&n>=10)rate+=annuity(l,n);if(x.rented)rentIn+=x.rentY}
+ const other=S.assets.reduce((s,a)=>s+(a.left>0?a.rate||0:0),0),inc=netIncomeY()+rentIn*.7;
+ let why='';
+ if(S.age<18)why='Erst ab 18 Jahren geschäftsfähig.';
+ else if(S.money<cash)why=`Es fehlen ${eur(cash-S.money)}.`;
+ else if(L>0&&schufa())why='Die Bank lehnt ab: negativer Schufa-Eintrag.';
+ else if(L>0&&n<10)why='Für eine Finanzierung bist du der Bank zu alt.';
+ else if(L>0&&rate+other>inc*.4)why=`Die Bank lehnt ab: Alle Raten zusammen (${eur(rate+other)}/Jahr) wären mehr als 40 % deines Nettoeinkommens (${eur(inc)}).`;
+ return{cash,L,rate,nk,price,n,why}}
+const mkPicked=()=>{for(const id of [...mkPick])if(!findListing(id))mkPick.delete(id);return[...mkPick].map(findListing).sort((a,b)=>a.price-b.price)};
+function mkView(){const all=cityMarket(mkC,mkR,mkCity);let list=all.filter(x=>mkCat==='alle'||x.cat===mkCat);
+ return list.slice().sort(mkSort==='ab'?(a,b)=>b.price-a.price:mkSort==='rendite'?(a,b)=>(b.rentY/b.price)-(a.rentY/a.price):(a,b)=>a.price-b.price)}
+function mkCart(list){const P=mkPicked(),free=P.filter(x=>!x.rented),ekq=+mkPay/100;
+ let h='<div class="mk-cart" role="region" aria-label="Auswahl">';
+ if(!P.length){h+=`<p class="mk-cart-t">Tippe Angebote an, um sie auszuwählen.</p>`+(list.length?`<div class="mk-cart-b">${btn('mkAll',`Alle ${list.length} auswählen`,'in dieser Ansicht','')}</div>`:'')+'</div>';return h}
+ const pk=mkPkg(P,ekq);
+ h+=`<div class="mk-cart-h"><b>${P.length} ausgewählt</b><span>${list.some(x=>!mkPick.has(x.id))?`<button type="button" class="lk" data-a="mkAll" data-x="">Alle</button>`:''}<button type="button" class="lk" data-a="mkNone" data-x="">Leeren</button></span></div>`;
+ h+=`<p class="mk-cart-l"><b>${eur(pk.price)}</b> + ${eur(pk.nk)} Nebenkosten · ${P.slice(0,3).map(x=>`${x.t}, ${x.city}`).join(' · ')}${P.length>3?` · und ${P.length-3} weitere`:''}</p>`;
+ h+=mkSeg('mkPay',[['100','Bar'],['50','50 % Kredit'],['20','80 % Kredit']],mkPay);
+ if(free.some(x=>x.rentY>0))h+=mkSeg('mkUse',[['miete',`${free.length>1?'Freie':'Frei:'} vermieten`],['leer','Leer lassen']],mkUse==='leer'?'leer':'miete');
+ h+=btn('mkBuyAll',`${P.length===1?'Immobilie':P.length+' Immobilien'} kaufen`,pk.why||(pk.L?`${eur(pk.cash)} Eigenkapital · Kredit ${eur(pk.L)} · ${eur(pk.rate)}/Jahr über ${pk.n} J.`:`${eur(pk.cash)} inkl. Nebenkosten`),'',!!pk.why);
+ h+='</div>';
+ return h}
+const MK_ACT={
+ mkMulti(){mkMulti=!mkMulti;if(!mkMulti)mkPick.clear();curListing=null},
+ mkPick(x){const id=+x;if(mkPick.has(id))mkPick.delete(id);else mkPick.add(id)},
+ mkAll(){mkView().forEach(x=>mkPick.add(x.id))},
+ mkNone(){mkPick.clear()},
+ mkPay(x){mkPay=x},
+ mkUse(x){mkUse=x},
+ mkBuyAll(){const P=mkPicked();if(!P.length)return['Nichts ausgewählt.','bad'];const ekq=+mkPay/100,pk=mkPkg(P,ekq);if(pk.why)return[pk.why,'bad'];
+  const use=mkUse==='leer'?'leer':'miete';let mi=0,le=0,rn=0;
+  for(const x of P){const r=immoBuyCore(x,loanCheck(x,ekq),use,false);if(x.rented)rn++;else if(r.a.immo.use==='miete')mi++;else le++}
+  st('happy',pk.price>5e6?18:pk.price>1e6?14:10);mkPick.clear();
+  const parts=[rn?`${rn} schon vermietet`:'',mi?`${mi} neu vermietet`:'',le?`${le} stehen leer`:''].filter(Boolean).join(', ');
+  return ok2(`Gekauft: ${P.length} Immobilien für zusammen ${eur(pk.price)}${pk.L?`, davon ${eur(pk.L)} finanziert (${eur(pk.rate)} im Jahr)`:''}. Nebenkosten: ${eur(pk.nk)}.${parts?` ${parts[0].toUpperCase()+parts.slice(1)}.`:''}`)}
+};
+// Nach einem Ereignis zurück an dieselbe Stelle im Menü
+let resumeAt=null;
+function resumeSheet(){const r=resumeAt;resumeAt=null;if(!r||!r.t||!PANELS[r.t]||!S.alive||S.queue.length)return;curShop=r.shop;actSub=r.act;finSub=r.fin;openSheet(r.t,1)}
 function immoShop(){
  mkInit();if(mkMode==='miete')return rentShop();
  if(curListing){const x=findListing(curListing);if(!x){curListing=null;return immoShop()}
@@ -2233,7 +2311,9 @@ function immoShop(){
   ${x.feats.length?`<ul class="tags">${x.feats.map(f=>`<li>${f}</li>`).join('')}</ul>`:''}
   <h3>Kaufnebenkosten</h3><div class="fin">${bc.rows.map(([l,v])=>row(l,eur(v))).join('')}<div class="tot"><span>Gesamt</span><b>${eur(bc.sum)}</b></div></div>
   <h3>Kaufen</h3>`;
-  const opt=(k,l,f)=>btn('immobuy',l,f.why||(f.L?`${eur(f.cash)} Eigenkapital · Kredit ${eur(f.L)} · ${eur(f.rate)}/Jahr über ${f.n} J. (3,6 %)`:`${eur(f.cash)} inkl. Nebenkosten`),x.id+'|'+k,!!f.why);
+  const uses=[['selbst','Selbst einziehen'],['miete',x.cat==='land'?'Verpachten':'Vermieten'],['leer','Leer lassen']].filter(([k])=>mkUseOk(x,k)),u=mkUseOk(x,mkUse)?mkUse:(x.rentY>0?'miete':'leer');
+  if(!x.rented&&uses.length>1)h+=`<div class="seg-l">Nach dem Kauf</div>`+mkSeg('mkUse',uses,u)+(u==='miete'?`<p class="empty">${x.cat==='land'?'Verpachtet':'Vermietet'} wird zum marktüblichen Preis, etwa ${eur(x.rentY/12)} im Monat. Das Mietniveau kannst du später unter Besitz → Immobilien ändern.</p>`:'');
+  const opt=(k,l,f)=>btn('immobuy',l,f.why||(f.L?`${eur(f.cash)} Eigenkapital · Kredit ${eur(f.L)} · ${eur(f.rate)}/Jahr über ${f.n} J. (3,6 %)`:`${eur(f.cash)} inkl. Nebenkosten`),x.id+'|'+k+'|'+u,!!f.why);
   h+=opt('100','Bar bezahlen',bar)+opt('50','Finanzieren mit 50 % Eigenkapital',f50)+opt('20','Finanzieren mit 20 % Eigenkapital',f20);
   h+=`<p class="empty">Banken verlangen mindestens 20 % Eigenkapital plus Nebenkosten. Alle Kreditraten zusammen dürfen höchstens 40 % des Nettoeinkommens betragen. Dein Kontostand: ${eur(S.money)}.</p>`;
   return['Exposé',h];}
@@ -2243,21 +2323,13 @@ function immoShop(){
  h+=`<p class="empty">Ø ${eur(pm2Of(mkC,mkCity))} pro m² Wohnfläche in ${mkCity}. Jedes Jahr kommen neue Angebote. Kaufen kannst du ab 18.</p>`;
  const counts={};all.forEach(x=>counts[x.cat]=(counts[x.cat]||0)+1);
  h+=`<div class="chips"><button type="button" data-a="mcat" data-x="alle" class="${mkCat==='alle'?'on':''}">Alle <i>${all.length}</i></button>${ICAT.filter(([k])=>counts[k]).map(([k,l])=>`<button type="button" data-a="mcat" data-x="${k}" class="${mkCat===k?'on':''}">${l} <i>${counts[k]}</i></button>`).join('')}</div>`;
- let list=all.filter(x=>mkCat==='alle'||x.cat===mkCat);
- list=list.slice().sort(mkSort==='ab'?(a,b)=>b.price-a.price:mkSort==='rendite'?(a,b)=>(b.rentY/b.price)-(a.rentY/a.price):(a,b)=>a.price-b.price);
+ const list=mkView();
  h+=`<div class="mk-bar"><span>${list.length} Angebote</span>${sel('msort',[['auf','Preis aufsteigend'],['ab','Preis absteigend'],['rendite','Höchste Rendite']],mkSort,'')}</div>`;
- h+=list.length?list.map(x=>`<button class="btn lst" type="button" data-a="lst" data-x="${x.id}"><span><b>${x.t}</b><small>${[x.m2?x.m2.toLocaleString('de-DE')+' m²':'',x.plot&&!x.m2?areaTxt(x.plot):'',x.rooms?x.rooms+' Zi.':'',x.units?x.units+' Einheiten':'',x.fix?'':x.cond!=='gepflegt'||x.energy?x.cond:'',x.rented?'vermietet':''].filter(Boolean).join(' · ')}</small></span><span class="meta">${eur(x.price)}${x.rentY&&(x.rented||x.noLive)?`<br>${(x.rentY/x.price*100).toFixed(1).replace('.',',')} %`:''}</span></button>`).join(''):'<p class="empty">In dieser Kategorie gibt es hier dieses Jahr keine Angebote.</p>';
+ if(S.age>=18)h+=`<button type="button" class="mk-multi${mkMulti?' on':''}" data-a="mkMulti" aria-pressed="${mkMulti}"><i aria-hidden="true"></i>${mkMulti?'Mehrfachauswahl beenden':'Mehrere auf einmal kaufen'}</button>`;
+ const pick=x=>mkMulti?`data-a="mkPick" data-x="${x.id}" aria-pressed="${mkPick.has(x.id)}"`:`data-a="lst" data-x="${x.id}"`;
+ h+=list.length?list.map(x=>`<button class="btn lst${mkMulti?' pick'+(mkPick.has(x.id)?' on':''):''}" type="button" ${pick(x)}>${mkMulti?'<i class="ck" aria-hidden="true"></i>':''}<span><b>${x.t}</b><small>${[x.m2?x.m2.toLocaleString('de-DE')+' m²':'',x.plot&&!x.m2?areaTxt(x.plot):'',x.rooms?x.rooms+' Zi.':'',x.units?x.units+' Einheiten':'',x.fix?'':x.cond!=='gepflegt'||x.energy?x.cond:'',x.rented?'vermietet':''].filter(Boolean).join(' · ')}</small></span><span class="meta">${eur(x.price)}${x.rentY&&(x.rented||x.noLive)?`<br>${(x.rentY/x.price*100).toFixed(1).replace('.',',')} %`:''}</span></button>`).join(''):'<p class="empty">In dieser Kategorie gibt es hier dieses Jahr keine Angebote.</p>';
+ if(mkMulti)h+=mkCart(list);
  return['Immobilienmakler',h];
-}
-function immoBuy(id,k){
- const x=findListing(id);if(!x)return['Das Angebot ist nicht mehr verfügbar.','bad'];const ekq=+k/100;const f=loanCheck(x,ekq);if(f.why)return[f.why,'bad'];
- S.money-=f.cash;
- const up=x.noLive?(x.cat==='land'?Math.round(x.price*.002):x.cat==='garagen'?180:Math.round(x.m2*12)):Math.round(x.m2*16);
- const a={uid:S.nextId++,id:'immo',cat:'haus',l:immoName(x),val:x.price,immo:{hist:[{a:S.age,v:x.price}],t:x.t,city:x.city,region:x.region,m2:x.m2,plot:x.plot,rentY:x.rentY,use:x.rented?'miete':'leer',noLive:x.noLive,bought:S.age,cost:x.price,ever:!!x.rented,up,selfUp:Math.max(1500,Math.round(x.m2*38)),land:x.cat==='land'&&!x.m2}};
- if(f.L>0){a.debt=f.L;a.rate=f.rate;a.left=f.n;a.i=IMMO_I}
- if(x.rented){a.immo.lvl='m';a.immo.tenant=tenantOf(a.immo)}else S.queue.push({id:'immoNeu',ctx:{uid:a.uid}});
- S.assets.push(a);for(const kk in S.mkts)S.mkts[kk].list=S.mkts[kk].list.filter(l=>l.id!==x.id);curListing=null;st('happy',x.price>1e6?14:x.price>2e5?10:5);
- return ok2(`Gekauft: ${a.l} für ${eur(x.price)}${f.L?` (Kredit ${eur(f.L)}, ${eur(f.rate)} im Jahr)`:''}. ${x.rented?'Die Mieter bleiben drin.':''}`);
 }
 
 const debtOf=a=>a.debt!=null?Math.round(a.debt):(a.left||0)*(a.rate||0);
@@ -3121,7 +3193,7 @@ function openModal(h,cls=''){clearTimeout(mT);modal.classList.remove('out');mCar
 function closeModal(){if(modal.hidden)return;if(!fxOn()){modal.hidden=true;return}if(modal.classList.contains('out'))return;modal.classList.add('out');clearTimeout(mT);mT=setTimeout(()=>{modal.hidden=true;modal.classList.remove('out')},170)}
 function showQueue(){
  const q=S.queue[0];
- if(!q){closeModal();if(!S.alive)showDeath();return}
+ if(!q){closeModal();if(!S.alive){resumeAt=null;showDeath()}else if(resumeAt)resumeSheet();return}
  const e=EV[q.id];if(!e||(q.ctx&&q.ctx.fid&&!bzUse(q.ctx.fid))||(e.live&&!e.live())){S.queue.shift();return showQueue()}closeSheet();const CH=typeof e.choices==='function'?e.choices(S,q.ctx):e.choices;
  openModal(`<div class="m-eye">Alter ${S.age} · ${year()}</div><h2>${e.title(S,q.ctx)}</h2><p>${e.text(S,q.ctx)}</p><div class="stack">${CH.map((c,i)=>{const ok=!c.ok||c.ok();return`<button class="btn" type="button" data-c="${i}" ${ok?'':'disabled'}>${typeof c.t==='function'?c.t(S,q.ctx):c.t}</button>`}).join('')}</div>`);
  mCard.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>choose(+b.dataset.c));
@@ -4758,7 +4830,7 @@ const ACT={
  mkcity(x){mkCity=x;mkCat='alle'},
  mcat(x){mkCat=x},
  msort(x){mkSort=x},
- immobuy(x){const[id,k]=x.split('|');return immoBuy(id,k)},
+ immobuy(x){const[id,k,u]=x.split('|');return immoBuy(id,k,u)},
  iuse(x){return immoUse(x)},
  isell(x){return immoSell(x)},
  invest(x){const v=+x;S.money-=v;S.depot=(S.depot||0)+v;S.depotIn=(S.depotIn||0)+v;return ok2(`Ich lege ${eur(v)} in einen ETF an.`)},
@@ -4779,13 +4851,13 @@ const ACT={
 const P=id=>S.people.find(p=>p.id===+id);
 EV.adoptErw={title:()=>'Erwachsenenadoption',text:()=>`Eine Volljährigenadoption braucht einen Notar und die Zustimmung des Familiengerichts. Das Gericht will sehen, dass zwischen uns schon eine echte Eltern-Kind-Beziehung gewachsen ist. Die adoptierte Person bekommt meinen Nachnamen und erbt wie ein eigenes Kind, mit 400.000 € Freibetrag statt 20.000 €. Wen möchte ich adoptieren?`,
  choices:()=>adultCands().map(x=>({t:`${x.n} · ${x.d}`,ok:()=>S.money>=px(1500),f:()=>adoptAdult(x)})).concat([{t:'Doch nicht',f:()=>'Ich lasse es vorerst.'}])};
-Object.assign(ACT,BIZ_ACT,HUPG_ACT,HOLD_ACT,FAM_ACT,ERB_ACT,BUCH_ACT,VV_ACT);Object.assign(LCAT,{invest:'Geldanlage',divest:'Geldanlage',divestAmt:'Geldanlage',bsellAmt:'Geldanlage',vvIn:'Geldanlage',vvOut:'Geldanlage',vvEnd:'Geldanlage',vvPort:'Geldanlage',plan:'Geldanlage'});
+Object.assign(ACT,BIZ_ACT,HUPG_ACT,HOLD_ACT,FAM_ACT,ERB_ACT,BUCH_ACT,VV_ACT,MK_ACT);Object.assign(LCAT,{invest:'Geldanlage',divest:'Geldanlage',divestAmt:'Geldanlage',bsellAmt:'Geldanlage',vvIn:'Geldanlage',vvOut:'Geldanlage',vvEnd:'Geldanlage',vvPort:'Geldanlage',plan:'Geldanlage'});
 const ONCE=new Set(['bizInv','bizRV','tz','taxret','htreat','hscreen','crime','promo','cproj','cboss','cnet','cfb','intim','study','skip','hard','raise','apply','friend','time','talk','gift','fight','ask','propose','baby','do','advice','kgeld','together','dapp','cut']);
 
 /* ---------- Sheet ---------- */
 const sheet=$('#sheet'),shBody=$('#shBody');
 let shT=0,swapNext=false;
-function openSheet(t){if(t==='shop')t='own';if(!S.alive||S.queue.length)return showQueue();clearTimeout(shT);sheet.classList.remove('out');curTab=t;curShop=null;actSub=null;finSub=null;bSel=null;swapNext=true;drawSheet();sheet.hidden=false;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-expanded',b.dataset.tab===t));setTimeout(()=>{const h=$('#shTitle');if(h)h.focus({preventScroll:true})},30)}
+function openSheet(t,keep){if(t==='shop')t='own';if(!S.alive||S.queue.length)return showQueue();clearTimeout(shT);sheet.classList.remove('out');curTab=t;if(!keep){curShop=null;actSub=null;finSub=null;bSel=null}swapNext=true;drawSheet();sheet.hidden=false;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-expanded',b.dataset.tab===t));setTimeout(()=>{const h=$('#shTitle');if(h)h.focus({preventScroll:true})},30)}
 function closeSheet(){const was=curTab;if(!sheet.hidden&&fxOn()){if(!sheet.classList.contains('out')){sheet.classList.add('out');clearTimeout(shT);shT=setTimeout(()=>{sheet.hidden=true;sheet.classList.remove('out')},210)}}else sheet.hidden=true;curTab=null;curShop=null;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-expanded','false'));if(was&&modal.hidden){const tb=document.querySelector(`.tab[data-tab="${was}"]`);if(tb)tb.focus({preventScroll:true})}}
 /* ---------- Übersicht 2.0: Register und Unterregister ---------- */
 const SECT={
@@ -4923,14 +4995,14 @@ shBody.addEventListener('click',e=>{
  if(a==='amtFill'){const el=document.getElementById(b.dataset.in);if(el)el.value=fmtIn(x);return}
  if(a==='goto'){goTo(x);return}
  if(b.dataset.in){const el=document.getElementById(b.dataset.in),v=parseAmt(el?el.value:'');if(!(v>0)&&!(a==='vvRes'&&v===0)){toast('Bitte einen Betrag eingeben, zum Beispiel 2.500');if(el)el.focus();return}x=x!=null?x+'|'+v:String(v)}
- const CONF={quit:'Wirklich kündigen? Nochmal tippen',vvEnd:'Wirklich kündigen? Nochmal tippen',vvPort:'Wirklich alles verkaufen? Nochmal tippen',drop:'Wirklich abbrechen? Nochmal tippen',divest:'Wirklich alles verkaufen? Nochmal tippen',sell:'Wirklich verkaufen? Nochmal tippen',isell:'Wirklich verkaufen? Nochmal tippen',bizFound:'Wirklich gründen? Nochmal tippen',bizSell:'Wirklich verkaufen? Nochmal tippen',bizClose:'Wirklich schließen? Nochmal tippen',bizReach:'Wirklich expandieren? Nochmal tippen',bizIPO:'Wirklich an die Börse? Nochmal tippen',bizAcq:'Wirklich übernehmen? Nochmal tippen',bizForm:'Wirklich umwandeln? Nochmal tippen',bizFire:'Wirklich entlassen? Nochmal tippen',bizOrg:'Wirklich umbauen? Nochmal tippen',bizShare:'Wirklich verkaufen? Nochmal tippen',bizBuy:'Wirklich kaufen? Nochmal tippen',adoptCancel:'Wirklich zurückziehen? Nochmal tippen',holdNew:'Wirklich gründen? Nochmal tippen',holdEnd:'Wirklich auflösen? Nochmal tippen',bizDepOff:'Wirklich auflösen? Nochmal tippen',breakup:'Wirklich trennen? Nochmal tippen',cut:'Wirklich abbrechen? Nochmal tippen',crime:null};
+ const CONF={quit:'Wirklich kündigen? Nochmal tippen',vvEnd:'Wirklich kündigen? Nochmal tippen',vvPort:'Wirklich alles verkaufen? Nochmal tippen',drop:'Wirklich abbrechen? Nochmal tippen',divest:'Wirklich alles verkaufen? Nochmal tippen',sell:'Wirklich verkaufen? Nochmal tippen',isell:'Wirklich verkaufen? Nochmal tippen',bizFound:'Wirklich gründen? Nochmal tippen',bizSell:'Wirklich verkaufen? Nochmal tippen',bizClose:'Wirklich schließen? Nochmal tippen',bizReach:'Wirklich expandieren? Nochmal tippen',bizIPO:'Wirklich an die Börse? Nochmal tippen',bizAcq:'Wirklich übernehmen? Nochmal tippen',bizForm:'Wirklich umwandeln? Nochmal tippen',bizFire:'Wirklich entlassen? Nochmal tippen',bizOrg:'Wirklich umbauen? Nochmal tippen',bizShare:'Wirklich verkaufen? Nochmal tippen',bizBuy:'Wirklich kaufen? Nochmal tippen',mkBuyAll:'Wirklich kaufen? Nochmal tippen',adoptCancel:'Wirklich zurückziehen? Nochmal tippen',holdNew:'Wirklich gründen? Nochmal tippen',holdEnd:'Wirklich auflösen? Nochmal tippen',bizDepOff:'Wirklich auflösen? Nochmal tippen',breakup:'Wirklich trennen? Nochmal tippen',cut:'Wirklich abbrechen? Nochmal tippen',crime:null};
  if(CONF[a]&&!b.dataset.armed){b.dataset.armed='1';replay(b,'armed');b.classList.add('armed');const sp=b.querySelector('span');if(sp)sp.textContent=CONF[a];setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;drawSheet()}},4000);return}
  if(ONCE.has(a))S.used[a+x]=1;
- const lb=LBL_F[a]?LBL_F[a](x):a==='boatbuy'?'Bootskauf':a==='boatdo'?'Bootsparty':a==='cbuy'?'Autokauf':a==='lplay'?`${LOTS[x].n}: Tipps`:a==='bbuy'?`Kauf ${assetName(x.split('|')[0])}`:a==='bsell'?`Verkauf ${assetName(x.split('|')[0])}`:a==='rentin'?'Mietkaution':a==='immobuy'?'Immobilienkauf inkl. Nebenkosten':a==='isell'?'Immobilienverkauf':(a==='buy'?(SHOPS[x.split('|')[0]]?.l||'Einkauf')+': ':a==='do'?'':'')+(b.querySelector('span')||b).textContent;txAct=a;let r;try{r=tx(()=>lb,()=>ACT[a](x),LCAT[a])}finally{txAct=null}
+ const lb=LBL_F[a]?LBL_F[a](x):a==='boatbuy'?'Bootskauf':a==='boatdo'?'Bootsparty':a==='cbuy'?'Autokauf':a==='lplay'?`${LOTS[x].n}: Tipps`:a==='bbuy'?`Kauf ${assetName(x.split('|')[0])}`:a==='bsell'?`Verkauf ${assetName(x.split('|')[0])}`:a==='rentin'?'Mietkaution':a==='immobuy'||a==='mkBuyAll'?'Immobilienkauf inkl. Nebenkosten':a==='isell'?'Immobilienverkauf':(a==='buy'?(SHOPS[x.split('|')[0]]?.l||'Einkauf')+': ':a==='do'?'':'')+(b.querySelector('span')||b).textContent;txAct=a;let r;try{r=tx(()=>lb,()=>ACT[a](x),LCAT[a])}finally{txAct=null}
  if(r){const[t,c]=Array.isArray(r)?r:[r,''];log(t,c);if(a==='lplay'){openModal(`<div class="m-eye">Ziehung · ${LOTS[x].n}</div>${c==='bad'&&!lastDraw?`<p class="bad">${t}</p>`:lotDrawHtml(t,c)}<button class="btn primary" type="button" id="mNext">Weiter</button>`);$('#mNext').onclick=closeModal}else toast(t)}
  if(S.stats.health<=0&&S.alive)die('an den Folgen schlechter Gesundheit');
  save();render();
- if(S.queue.length||!S.alive){closeSheet();showQueue()}else{const nav=['bizSel','bizSw','bizMore','bizAllV','sub','shop','lst','rlst','mmode','findnew','bview','btab','lsub','cbrand','csel','bsel','bmode'].includes(a);swapNext=nav;drawSheet();if(nav)shBody.scrollTop=0;else if(fxOn()){const nb=[...shBody.querySelectorAll('[data-a]')].find(e=>e.dataset.a===a&&e.dataset.x===x);if(nb)replay(nb,'hit')}}
+ if(S.queue.length||!S.alive){resumeAt=S.alive&&curTab?{t:curTab,shop:curShop,act:actSub,fin:finSub}:null;closeSheet();showQueue()}else{const nav=['mkMulti','bizSw','bizMore','bizAllV','sub','shop','lst','rlst','mmode','findnew','bview','btab','lsub','cbrand','csel','bsel','bmode'].includes(a);swapNext=nav;drawSheet();if(nav)shBody.scrollTop=0;else if(fxOn()){const nb=[...shBody.querySelectorAll('[data-a]')].find(e=>e.dataset.a===a&&e.dataset.x===x);if(nb)replay(nb,'hit')}}
 });
 sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet()});
 shBody.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.amt')){e.preventDefault();const g=e.target.closest('.amt').querySelector('.amt-go');if(g&&!g.disabled)g.click()}});

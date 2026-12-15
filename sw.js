@@ -1,5 +1,5 @@
 // Offline-Speicher für Jahrgang: lädt das Spiel einmal und startet danach auch ohne Internet.
-const CACHE='jahrgang-v16';
+const CACHE='jahrgang-v17';
 const FILES=["./", "./index.html", "./manifest.json", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./splash-18pro-light.png", "./splash-18pro-dark.png", "./splash-18promax-light.png", "./splash-18promax-dark.png", "./splash-16-light.png", "./splash-16-dark.png", "./splash-16plus-light.png", "./splash-16plus-dark.png", "./splash-14-light.png", "./splash-14-dark.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))));self.clients.claim()});
